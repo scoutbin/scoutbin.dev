@@ -1,2 +1,3 @@
 # scoutbin.dev
+
 scoutbin website
