@@ -8,7 +8,7 @@ const navLink =
 
 export function Header() {
   return (
-    <header className="min-h-header border-b border-border bg-bg lg:sticky lg:top-0 lg:z-5">
+    <header className="min-h-header border-b border-border bg-bg lg:sticky lg:top-0 lg:z-10">
       <div
         className={`${container} flex min-h-header items-center justify-between gap-2`}
       >

@@ -98,7 +98,7 @@ export default function Index() {
               </div>
               <p className="text-text-muted">{tool.description}</p>
               {tool.sample.output.length > 0 && (
-                <figure className="relative z-10 flex min-w-0 flex-1 flex-col [&>pre]:flex-1">
+                <figure className="relative z-1 flex min-w-0 flex-1 flex-col [&>pre]:flex-1">
                   <figcaption className="mb-1 text-small text-text-muted">
                     Terminal
                   </figcaption>
