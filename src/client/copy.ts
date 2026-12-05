@@ -6,7 +6,7 @@ export function initCopy() {
       "[data-copy]",
     );
     if (!button) return;
-    const row = button.closest(".install-command")!;
+    const row = button.parentElement!;
     const code = row.querySelector("code")!;
     const status = row.querySelector("[data-copy-status]")!;
     clearTimeout(timers.get(button));

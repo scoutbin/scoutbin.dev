@@ -177,7 +177,7 @@ Audience: developers reading on a laptop or phone, often in a dark editor theme.
 
 ### Theming
 
-Every colour role exists in both `light` and `dark` with the same name. Components reference roles, not modes. The `light` values in component tokens are placeholders; at runtime each role resolves to the active mode. Map tokens to CSS custom properties one to one: `colors.light.text-muted` and `colors.dark.text-muted` both become `--color-text-muted`, `spacing.4` becomes `--space-4`, `rounded.md` becomes `--radius-md`.
+Every colour role exists in both `light` and `dark` with the same name. Components reference roles, not modes. The `light` values in component tokens are placeholders; at runtime each role resolves to the active mode. Map tokens to Tailwind theme variables, which generate the utilities: `colors.light.text-muted` and `colors.dark.text-muted` both become `--color-text-muted`, declared once as `light-dark(...)` so the active `color-scheme` picks the value. `spacing.N` is N x `--spacing` (`0.25rem`), so `p-4` is `1rem`. Named spacing becomes `--spacing-header`, `--spacing-sidebar` and `--spacing-toc`, the measure and site width become `--container-measure` and `--container-site`, and `rounded.md` becomes `--radius-md`.
 
 The theme follows `prefers-color-scheme`. A toggle in the header (system, light, dark) can override it, stored in `localStorage` and applied by an inline script in `<head>` before first paint. Theme changes never animate.
 
@@ -301,7 +301,7 @@ The copy reads like the tool READMEs: plain, specific and calm.
 
 Only the components listed here exist. Build a new one only from existing tokens, then add it to this section.
 
-**Header.** `spacing.header` tall with a `border` bottom hairline. The logo is an inline SVG, 22 to 24px tall, on the left. The nav is on the right: Tools, Docs, GitHub and the theme toggle. The current page gets `aria-current="page"` and a 2px underline. From 960px the header is sticky (`top: 0`, solid `bg`, above the content); below that it scrolls away. `html` gets `scroll-padding-top: calc(var(--space-header) + var(--space-4))` from 960px, so anchor links do not land under the header. Scroll offset is set only there, never on headings.
+**Header.** `spacing.header` tall with a `border` bottom hairline. The logo is an inline SVG, 22 to 24px tall, on the left. The nav is on the right: Tools, Docs, GitHub and the theme toggle. The current page gets `aria-current="page"` and a 2px underline. From 960px the header is sticky (`top: 0`, solid `bg`, above the content); below that it scrolls away. `html` gets `scroll-padding-top: calc(var(--spacing-header) + var(--spacing) * 4)` from 960px, so anchor links do not land under the header. Scroll offset is set only there, never on headings.
 
 **Theme toggle.** One `<button>` that cycles system, light, dark. Its visible text names the current state: "Theme: System", "Theme: Light" or "Theme: Dark". CSS picks the label from `data-theme` on `<html>`, so the stored choice shows on first paint without JavaScript. No separate `aria-label`.
 

@@ -11,7 +11,7 @@ export function ExternalLink({
     <a {...props} target="_blank" rel="noopener noreferrer">
       {children}
       {arrow && (
-        <span aria-hidden="true" className="ext">
+        <span aria-hidden="true" className="ms-[0.15em] inline-block">
           ↗
         </span>
       )}

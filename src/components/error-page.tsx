@@ -1,5 +1,6 @@
 import { org } from "../data/site.ts";
-import { Button } from "./button.tsx";
+import { Actions, Button } from "./button.tsx";
+import { container } from "./container.ts";
 
 type Action = { label: string; href: string };
 type ErrorPageProps = { status: number; title: string; message: string };
@@ -18,11 +19,11 @@ const actions: Record<number, { primary: Action; secondary?: Action }> = {
 export function ErrorPage({ status, title, message }: ErrorPageProps) {
   const { primary, secondary } = actions[status];
   return (
-    <article className="container prose-page">
-      <p className="small mono error-status">{status}</p>
-      <h1 className="page-title">{title}</h1>
-      <p className="prose">{message}</p>
-      <div className="actions">
+    <article className={`${container} pt-16`}>
+      <p className="mb-2 font-mono text-small">{status}</p>
+      <h1 className="font-display text-h1">{title}</h1>
+      <p className="max-w-measure">{message}</p>
+      <Actions>
         <Button variant="primary" href={primary.href}>
           {primary.label}
         </Button>
@@ -31,7 +32,7 @@ export function ErrorPage({ status, title, message }: ErrorPageProps) {
             {secondary.label}
           </Button>
         )}
-      </div>
+      </Actions>
     </article>
   );
 }

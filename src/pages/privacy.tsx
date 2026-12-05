@@ -1,4 +1,5 @@
 import { ExternalLink } from "../components/external-link.tsx";
+import { InlineCode } from "../components/inline-code.tsx";
 import { ProsePage } from "../components/prose-page.tsx";
 import type { Meta } from "../document.tsx";
 
@@ -23,11 +24,11 @@ export default function Privacy() {
       <p>The site saves two settings in your browser's local storage:</p>
       <ul>
         <li>
-          <code className="inline-code">theme</code>: your theme choice, when
+          <InlineCode>theme</InlineCode>: your theme choice, when
           you pick light or dark.
         </li>
         <li>
-          <code className="inline-code">install-channel</code>: the install
+          <InlineCode>install-channel</InlineCode>: the install
           channel you last picked.
         </li>
       </ul>

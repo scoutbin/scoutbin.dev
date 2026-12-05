@@ -1,4 +1,5 @@
 import type { Channels, Tool } from "../data/tools.ts";
+import { buttonClass } from "./button.tsx";
 import { CodeBlock } from "./code-block.tsx";
 import { ExternalLink } from "./external-link.tsx";
 
@@ -27,19 +28,29 @@ const channels: Channel[] = [
   { id: "chocolatey", title: "Chocolatey", command: (c) => c.chocolatey },
 ];
 
+const tab =
+  "inline-flex min-h-11 cursor-pointer items-center rounded-sm px-3 text-small text-text-muted first:ps-0 before:mr-2 before:h-[1em] before:w-0.5 before:bg-transparent hover:bg-surface-hover hover:text-text aria-selected:font-semibold aria-selected:text-text aria-selected:before:bg-text";
+const copyLabel =
+  "col-start-1 row-start-1 transition-opacity duration-state-change ease-standard";
+
 const panelId = (tool: string, channel: string) =>
   `install-${tool}-${channel}-panel`;
 
 export function InstallSnippet({ tools }: { tools: Tool[] }) {
   return (
-    <div className="install">
-      <div role="tablist" aria-label="Tool" data-field="tool">
+    <div className="max-w-measure">
+      <div
+        role="tablist"
+        aria-label="Tool"
+        data-field="tool"
+        className="flex flex-wrap"
+      >
         {tools.map((t, i) => (
           <button
             key={t.name}
             type="button"
             role="tab"
-            className="mono"
+            className={`${tab} font-mono`}
             id={`install-tool-${t.name}-tab`}
             aria-controls={channels.map((c) => panelId(t.name, c.id)).join(" ")}
             aria-selected={i === 0}
@@ -50,12 +61,18 @@ export function InstallSnippet({ tools }: { tools: Tool[] }) {
           </button>
         ))}
       </div>
-      <div role="tablist" aria-label="Channel" data-field="channel">
+      <div
+        role="tablist"
+        aria-label="Channel"
+        data-field="channel"
+        className="mb-3 flex flex-wrap"
+      >
         {channels.map((c, i) => (
           <button
             key={c.id}
             type="button"
             role="tab"
+            className={tab}
             id={`install-channel-${c.id}-tab`}
             aria-controls={tools.map((t) => panelId(t.name, c.id)).join(" ")}
             aria-selected={i === 0}
@@ -80,18 +97,23 @@ export function InstallSnippet({ tools }: { tools: Tool[] }) {
               hidden={ti !== 0 || ci !== 0}
             >
               {command ? (
-                <div className="install-command">
+                <div className="grid grid-cols-[minmax(0,1fr)_auto] items-stretch gap-2">
                   <CodeBlock label={`${t.name} ${c.title} command`}>
                     {command}
                   </CodeBlock>
                   <button
                     type="button"
-                    className="btn btn-secondary copy"
+                    className={`${buttonClass("secondary")} group inline-grid min-w-20`}
                     data-copy
                     aria-label={`Copy ${t.name} ${c.title} command`}
                   >
-                    <span className="copy-idle">Copy</span>
-                    <span className="copy-done" aria-hidden="true">
+                    <span className={`${copyLabel} group-data-[copied]:opacity-0`}>
+                      Copy
+                    </span>
+                    <span
+                      className={`${copyLabel} opacity-0 group-data-[copied]:opacity-100`}
+                      aria-hidden="true"
+                    >
                       Copied
                     </span>
                   </button>
@@ -102,10 +124,10 @@ export function InstallSnippet({ tools }: { tools: Tool[] }) {
                   />
                 </div>
               ) : (
-                <p className="muted">not on {c.title}</p>
+                <p className="text-text-muted">not on {c.title}</p>
               )}
               {command && c.script && t.channels.script && (
-                <p className="small">
+                <p className="mt-3 text-small">
                   Read the script first:{" "}
                   <ExternalLink
                     href={`${t.channels.script.source}/${c.script}`}
@@ -114,7 +136,7 @@ export function InstallSnippet({ tools }: { tools: Tool[] }) {
                   </ExternalLink>
                 </p>
               )}
-              <p className="small">
+              <p className="mt-3 text-small">
                 Binaries are on{" "}
                 <ExternalLink href={`${t.repo}/releases`}>
                   GitHub Releases

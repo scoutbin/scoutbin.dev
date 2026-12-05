@@ -1,35 +1,53 @@
+import { container } from "./container.ts";
 import { ExternalLink } from "./external-link.tsx";
 import { Logo } from "./logo.tsx";
-import { ThemeToggle } from "./theme-toggle.tsx";
 import { org } from "../data/site.ts";
+
+const navLink =
+  "inline-flex min-h-11 cursor-pointer items-center px-2 text-small text-text-muted no-underline hover:text-text hover:underline sm:px-3";
 
 export function Header() {
   return (
-    <header className="site-header">
-      <div className="container site-header-inner">
-        <a href="/" className="home-link" aria-label="scoutbin">
-          <Logo variant="mark" height={24} className="logo-mark" />
-          <Logo variant="full" height={24} className="logo-full" />
+    <header className="min-h-header border-b border-border bg-bg lg:sticky lg:top-0 lg:z-5">
+      <div
+        className={`${container} flex min-h-header items-center justify-between gap-2`}
+      >
+        <a
+          href="/"
+          className="inline-flex min-h-11 min-w-11 items-center no-underline"
+          aria-label="scoutbin"
+        >
+          <Logo variant="mark" height={24} className="sm:hidden" />
+          <Logo variant="full" height={24} className="hidden sm:block" />
         </a>
         <nav aria-label="Main">
-          <ul>
+          <ul className="flex flex-wrap items-center">
             <li>
-              <a className="nav-link" href="/#tools">
+              <a className={navLink} href="/#tools">
                 Tools
               </a>
             </li>
             <li>
-              <a className="nav-link" href="/#install">
+              <a className={navLink} href="/#install">
                 Install
               </a>
             </li>
             <li>
-              <ExternalLink className="nav-link" href={org}>
+              <ExternalLink className={navLink} href={org}>
                 GitHub
               </ExternalLink>
             </li>
             <li>
-              <ThemeToggle />
+              <button type="button" className={navLink} data-theme-toggle>
+                Theme:&nbsp;
+                <span className="hidden in-[:root:not([data-theme])]:inline">
+                  System
+                </span>
+                <span className="hidden in-data-[theme=light]:inline">
+                  Light
+                </span>
+                <span className="hidden in-data-[theme=dark]:inline">Dark</span>
+              </button>
             </li>
           </ul>
         </nav>

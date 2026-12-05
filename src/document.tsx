@@ -31,7 +31,10 @@ export const themeScript = themeInit.trim();
 export function Document({ meta, assets, children }: DocumentProps) {
   const url = SITE + meta.path;
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      className="bg-bg font-sans text-body text-text lg:scroll-pt-[calc(var(--spacing-header)+var(--spacing)*4)]"
+    >
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -83,12 +86,15 @@ export function Document({ meta, assets, children }: DocumentProps) {
           dangerouslySetInnerHTML={{ __html: jsonLd }}
         />
       </head>
-      <body>
-        <a className="skip-link" href="#main">
+      <body className="flex min-h-dvh flex-col wrap-break-word">
+        <a
+          className="absolute top-2 left-4 z-10 -translate-y-[200%] rounded-sm bg-text px-4 py-2 text-bg focus:translate-y-0"
+          href="#main"
+        >
           Skip to content
         </a>
         <Header />
-        <main id="main">{children}</main>
+        <main id="main" className="flex-1 pb-24">{children}</main>
         <Footer />
       </body>
     </html>

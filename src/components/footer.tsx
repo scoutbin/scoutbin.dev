@@ -1,3 +1,4 @@
+import { container } from "./container.ts";
 import { Logo } from "./logo.tsx";
 import { ExternalLink } from "./external-link.tsx";
 import { org } from "../data/site.ts";
@@ -7,17 +8,19 @@ const year = new Date().getFullYear();
 
 export function Footer() {
   return (
-    <footer className="site-footer">
-      <div className="container site-footer-inner">
-        <div className="site-footer-brand">
-          <Logo variant="mark" height={24} />
+    <footer className="border-t border-border text-small text-text-muted">
+      <div
+        className={`${container} flex flex-col gap-4 py-8 lg:flex-row lg:items-center lg:justify-between`}
+      >
+        <div className="flex min-h-11 shrink-0 items-center gap-3 whitespace-nowrap">
+          <Logo variant="mark" height={24} className="text-text" />
           <p>© {year} scoutbin</p>
         </div>
-        <ul>
+        <ul className="flex flex-wrap items-center gap-x-6 gap-y-2 [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center">
           {tools.map((t) => (
             <li key={t.name}>
               <ExternalLink href={t.repo}>
-                <span className="mono">{t.name}</span>
+                <span className="font-mono">{t.name}</span>
               </ExternalLink>
             </li>
           ))}
