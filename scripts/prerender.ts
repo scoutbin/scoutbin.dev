@@ -58,6 +58,21 @@ try {
     join(dist, "robots.txt"),
     `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`,
   );
+  const securityPolicy =
+    "https://github.com/scoutbin/.github/blob/main/SECURITY.md";
+  const expires = new Date(Date.now() + 365 * 24 * 60 * 60 * 1000);
+  await mkdir(join(dist, ".well-known"), { recursive: true });
+  await writeFile(
+    join(dist, ".well-known/security.txt"),
+    [
+      `Contact: ${securityPolicy}`,
+      `Policy: ${securityPolicy}`,
+      `Expires: ${expires.toISOString()}`,
+      "Preferred-Languages: en",
+      `Canonical: ${SITE}/.well-known/security.txt`,
+      "",
+    ].join("\n"),
+  );
   await rm(join(dist, ".vite"), { recursive: true });
 } finally {
   await server.close();

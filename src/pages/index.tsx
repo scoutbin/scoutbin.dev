@@ -4,6 +4,7 @@ import { container } from "../components/container.ts";
 import { ExternalLink } from "../components/external-link.tsx";
 import { InlineCode } from "../components/inline-code.tsx";
 import { InstallSnippet } from "../components/install-snippet.tsx";
+import { list, row } from "../components/list.ts";
 import { CodeBlock } from "../components/code-block.tsx";
 import { Stars } from "../components/stars.tsx";
 import type { Meta } from "../document.tsx";
@@ -16,10 +17,6 @@ export const meta: Meta = {
     "scoutbin makes command-line tools that turn code, logs and system behaviour into plain facts.",
   path: "/",
 };
-
-const list = "border-t border-border";
-const row =
-  "grid items-baseline gap-x-6 gap-y-1 border-b border-border py-4";
 
 function Section({
   id,

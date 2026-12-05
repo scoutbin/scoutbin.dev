@@ -329,7 +329,7 @@ Only the components listed here exist. Build a new one only from existing tokens
 
 **Version badge.** Mono `small` text such as `v0.4.1`, 1px `border`, `rounded.sm`. Shows the latest stable release only. A tool with no stable release shows `pre-release` as muted `small` text, without a border.
 
-**Error page.** Status code in `small` mono, an `h1` in the page-title style, one sentence and actions. 404 has a primary "Go to the home page". 500 has a primary "Try again" (reloads the page) and a secondary "Go to the home page". 503 has a primary "Try again" and a secondary "scoutbin on GitHub" (external). Pages are `noindex`.
+**Error page.** Only 404 exists. A status line (`HTTP 404 Not Found`) in `small` mono, an `h1` in the page-title style, one sentence and a primary "Go to the home page" button. Below, an `h2` "Tools" with one row per tool in the library list style: the tool name (mono, external link to its repository) and its one-sentence fit in `text-muted`. The page is `noindex`.
 
 **Footer.** `border` top hairline, `small` `text-muted`. Contains the mark at 20px or larger with `© <year> scoutbin` beside it (the build year), links to each tool, GitHub, privacy, terms and the licence. No tagline.
 

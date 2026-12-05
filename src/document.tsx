@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Footer } from "./components/footer.tsx";
 import { Header } from "./components/header.tsx";
 import { SITE, org } from "./data/site.ts";
+import { tools } from "./data/tools.ts";
 import themeInit from "./client/theme-init.js?raw";
 
 export type Meta = {
@@ -12,17 +13,54 @@ export type Meta = {
 };
 export type Assets = { js: string[]; css: string[]; fonts: string[] };
 
-const organization = {
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  name: "scoutbin",
-  url: SITE,
-  sameAs: [org],
+const orgId = `${SITE}/#org`;
+const siteGraph = [
+  {
+    "@type": "Organization",
+    "@id": orgId,
+    name: "scoutbin",
+    url: SITE,
+    logo: `${SITE}/favicon.svg`,
+    sameAs: [org],
+  },
+  {
+    "@type": "WebSite",
+    "@id": `${SITE}/#website`,
+    name: "scoutbin",
+    url: SITE,
+    publisher: { "@id": orgId },
+  },
+];
+
+const toolList = {
+  "@type": "ItemList",
+  itemListElement: tools.map((tool, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    item: {
+      "@type": "SoftwareApplication",
+      name: tool.name,
+      description: tool.description,
+      applicationCategory: "DeveloperApplication",
+      operatingSystem: "macOS, Linux, Windows",
+      ...(tool.version && { softwareVersion: tool.version }),
+      url: tool.repo,
+      codeRepository: tool.repo,
+      downloadUrl: `${tool.repo}/releases`,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      isAccessibleForFree: true,
+      publisher: { "@id": orgId },
+    },
+  })),
 };
 
-const themeColors = { light: "#F5F4F0", dark: "#111214" };
+const jsonLd = (path: string) =>
+  JSON.stringify({
+    "@context": "https://schema.org",
+    "@graph": path === "/" ? [...siteGraph, toolList] : siteGraph,
+  }).replaceAll("<", "\\u003c");
 
-const jsonLd = JSON.stringify(organization).replaceAll("<", "\\u003c");
+const themeColors = { light: "#F5F4F0", dark: "#111214" };
 
 type DocumentProps = { meta: Meta; assets: Assets; children: ReactNode };
 
@@ -32,7 +70,7 @@ export function Document({ meta, assets, children }: DocumentProps) {
   const url = SITE + meta.path;
   return (
     <html
-      lang="en"
+      lang="en-GB"
       className="bg-bg font-sans text-body text-text lg:scroll-pt-[calc(var(--spacing-header)+var(--spacing)*4)]"
     >
       <head>
@@ -57,6 +95,7 @@ export function Document({ meta, assets, children }: DocumentProps) {
         )}
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <meta property="og:type" content="website" />
+        <meta property="og:locale" content="en_GB" />
         <meta property="og:site_name" content="scoutbin" />
         <meta property="og:title" content={meta.title} />
         <meta property="og:description" content={meta.description} />
@@ -83,7 +122,7 @@ export function Document({ meta, assets, children }: DocumentProps) {
         ))}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: jsonLd }}
+          dangerouslySetInnerHTML={{ __html: jsonLd(meta.path) }}
         />
       </head>
       <body className="flex min-h-dvh flex-col wrap-break-word">
