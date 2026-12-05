@@ -1,0 +1,353 @@
+---
+version: alpha
+name: scoutbin
+description: Monochrome, editorial and technical. Ink on paper, sharp edges, real output, nothing that moves without a reason.
+colors:
+  ink: "#111214"
+  paper: "#F5F4F0"
+  light:
+    bg: "#F5F4F0"
+    surface: "#ECEBE6"
+    surface-hover: "#E4E3DE"
+    border: "#DCDBD5"
+    border-strong: "#838488"
+    text: "#111214"
+    text-muted: "#55565A"
+    add: "#2E6B45"
+    del: "#9A3A32"
+  dark:
+    bg: "#111214"
+    surface: "#1A1B1E"
+    surface-hover: "#222327"
+    border: "#2A2B2F"
+    border-strong: "#6E6F73"
+    text: "#F5F4F0"
+    text-muted: "#A1A19C"
+    add: "#7FB894"
+    del: "#E0897F"
+typography:
+  display:
+    fontFamily: Gloock
+    fontSize: 3.815rem
+    fontWeight: 400
+    lineHeight: 1.1
+    letterSpacing: -0.005em
+  h1:
+    fontFamily: Gloock
+    fontSize: 2.441rem
+    fontWeight: 400
+    lineHeight: 1.15
+    letterSpacing: 0em
+  h2:
+    fontFamily: IBM Plex Sans
+    fontSize: 1.563rem
+    fontWeight: 600
+    lineHeight: 1.25
+    letterSpacing: -0.01em
+  h3:
+    fontFamily: IBM Plex Sans
+    fontSize: 1.25rem
+    fontWeight: 600
+    lineHeight: 1.3
+    letterSpacing: -0.005em
+  body:
+    fontFamily: IBM Plex Sans
+    fontSize: 1rem
+    fontWeight: 400
+    lineHeight: 1.6
+    letterSpacing: 0em
+  small:
+    fontFamily: IBM Plex Sans
+    fontSize: 0.8125rem
+    fontWeight: 400
+    lineHeight: 1.45
+    letterSpacing: 0.005em
+  label:
+    fontFamily: IBM Plex Sans
+    fontSize: 0.8125rem
+    fontWeight: 600
+    lineHeight: 1.45
+    letterSpacing: 0.005em
+  code:
+    fontFamily: IBM Plex Mono
+    fontSize: 0.875rem
+    fontWeight: 400
+    lineHeight: 1.6
+    letterSpacing: 0em
+rounded:
+  none: 0px
+spacing:
+  "1": 0.25rem
+  "2": 0.5rem
+  "3": 0.75rem
+  "4": 1rem
+  "6": 1.5rem
+  "8": 2rem
+  "12": 3rem
+  "16": 4rem
+  "24": 6rem
+  "32": 8rem
+  measure: 42rem
+  container: 72rem
+  sidebar: 15rem
+  toc: 12rem
+  header: 3.5rem
+motion:
+  press:
+    duration: 100ms
+    timingFunction: cubic-bezier(0.23, 1, 0.32, 1)
+  state-change:
+    duration: 150ms
+    timingFunction: cubic-bezier(0.23, 1, 0.32, 1)
+  surface-enter:
+    duration: 200ms
+    timingFunction: cubic-bezier(0.23, 1, 0.32, 1)
+  surface-exit:
+    duration: 150ms
+    timingFunction: ease-in
+components:
+  button-primary:
+    backgroundColor: "{colors.light.text}"
+    textColor: "{colors.light.bg}"
+    typography: "{typography.label}"
+    rounded: "{rounded.none}"
+    height: 2.5rem
+    padding: 0 1rem
+  button-primary-hover:
+    backgroundColor: "{colors.light.text-muted}"
+  button-secondary:
+    backgroundColor: transparent
+    textColor: "{colors.light.text}"
+    typography: "{typography.label}"
+    rounded: "{rounded.none}"
+    height: 2.5rem
+    padding: 0 1rem
+  button-secondary-hover:
+    backgroundColor: "{colors.light.surface-hover}"
+  tool-card:
+    backgroundColor: "{colors.light.bg}"
+    textColor: "{colors.light.text}"
+    rounded: "{rounded.none}"
+    padding: 1.5rem
+  tool-card-hover:
+    backgroundColor: "{colors.light.surface-hover}"
+  code-block:
+    backgroundColor: "{colors.light.surface}"
+    textColor: "{colors.light.text}"
+    typography: "{typography.code}"
+    rounded: "{rounded.none}"
+    padding: 1rem 1.25rem
+  code-inline:
+    backgroundColor: "{colors.light.surface}"
+    textColor: "{colors.light.text}"
+    rounded: "{rounded.none}"
+    padding: 0.1em 0.3em
+  callout:
+    backgroundColor: "{colors.light.surface}"
+    textColor: "{colors.light.text}"
+    rounded: "{rounded.none}"
+    padding: 1rem 1.25rem
+  header:
+    backgroundColor: "{colors.light.bg}"
+    height: "{spacing.header}"
+---
+
+# scoutbin design system
+
+The design system for scoutbin.dev. The YAML front matter holds the tokens and is normative. The prose explains how to use them. The file follows the [DESIGN.md format](https://github.com/google-labs-code/design.md).
+
+## Overview
+
+scoutbin makes command-line tools that turn code, logs and system behaviour into plain facts. The site should feel the same way: quiet, exact and easy to trust. It is a printed page more than an app.
+
+Principles:
+
+- **Ink on paper.** Two poles, `ink` and `paper`, with a few neutral steps between them. No accent colour.
+- **Facts over decoration.** Show real commands and real output. Every element must carry information or structure.
+- **One round form.** The split-circle mark is the only curve on the site. Everything else has square corners.
+- **Still by default.** Motion only confirms an action the reader took.
+- **Built to last.** Use system features and a few self-hosted fonts. No trends that date the site.
+
+Audience: developers reading on a laptop or phone, often in a dark editor theme. Light and dark themes are equal; neither is an afterthought.
+
+### Theming
+
+Every colour role exists in both `light` and `dark` with the same name. Components reference roles, not modes. The `light` values in component tokens are placeholders; at runtime each role resolves to the active mode. Map tokens to CSS custom properties one to one: `colors.light.text-muted` and `colors.dark.text-muted` both become `--color-text-muted`, `spacing.4` becomes `--space-4`, `rounded.none` becomes `--radius-none`.
+
+The theme follows `prefers-color-scheme`. A toggle in the header (system, light, dark) can override it, stored in `localStorage` and applied by an inline script in `<head>` before first paint. Theme changes never animate.
+
+## Colors
+
+Neutral scale only. `ink` (`#111214`) and `paper` (`#F5F4F0`) come from the logo and are never replaced by `#000` or `#fff`.
+
+| Role | Use | Contrast (light / dark) |
+| --- | --- | --- |
+| `bg` | Page background | - |
+| `surface` | Code, inline code, callouts | - |
+| `surface-hover` | Hover fill on interactive surfaces | - |
+| `border` | Hairlines that separate areas. Decorative only | 1.26 / 1.33 on `bg` |
+| `border-strong` | Control outlines, table header rule | 3.39 / 3.73 on `bg`, 3.13 / 3.43 on `surface` |
+| `text` | Body text, headings, links, primary button fill | 17.0 / 17.0 on `bg`, 15.7 / 15.7 on `surface` |
+| `text-muted` | Secondary text, terminal output, comments, inactive nav | 6.66 / 7.22 on `bg`, 6.14 / 6.64 on `surface` |
+| `add` / `del` | Diff lines and exit status inside code samples only | at least 5.3 on `surface` |
+
+Rules:
+
+- Two text levels only: `text` and `text-muted`. There is no third, lighter grey. Disabled controls use `text-muted` with `cursor: not-allowed`.
+- `border-strong` meets 3:1 on `bg` and `surface` but not on `surface-hover` (2.91 in light). A control that fills with `surface-hover` must switch its border to `text`.
+- `add` and `del` never appear outside code and terminal samples. They always sit next to a `+`, `-` or exit code, so colour is never the only signal.
+- Focus ring: 2px solid `text` with a 2px offset. The offset leaves a `bg` gap so the ring reads on any surface.
+- Selection: `text` background with `bg` text, a plain inversion.
+
+## Typography
+
+Three families, each with a single job.
+
+| Family | Role | Weights |
+| --- | --- | --- |
+| Gloock | Display and the page `h1` only | 400 |
+| IBM Plex Sans | Body, UI, `h2`, `h3` | 400, 600 |
+| IBM Plex Mono | Code, commands, tool names | 400, 400 italic |
+
+All three are under the SIL Open Font License. Self-host them as subsetted Latin `woff2` with `font-display: swap`. Preload only Plex Sans 400 and Gloock. Keep the total under about 120 KB. Give the fallback stacks (`Georgia`, `system-ui`, `ui-monospace`) `size-adjust` and `ascent-override` so text does not jump when fonts load.
+
+The wordmark is set in outlines and its source font is not recorded. Gloock is the closest known match. Before shipping, set "scoutbin" in Gloock and overlay it on the logo SVG. If it does not match, use the face that does.
+
+The serif is for `display` and one `h1` per page, nowhere else. Never below 2rem, never in body text, UI or italics. Docs page titles are the lowercase tool name (`pin`, `review`), which echoes the wordmark.
+
+Scale (ratio 1.25):
+
+| Token | Size | Use |
+| --- | --- | --- |
+| `display` | `clamp(2.5rem, 1.5rem + 4vw, 3.815rem)` | Landing hero |
+| `h1` | `clamp(2rem, 1.6rem + 1.6vw, 2.441rem)` | Docs page title |
+| `h2` | 1.563rem | Sections |
+| `h3` | 1.25rem | Subsections |
+| `body` | 1rem | Prose |
+| `small`, `label` | 0.8125rem | Meta, table headers, footer, buttons (`label`) |
+| `code` | 0.875rem, inline 0.875em | All code |
+
+Token sizes are the maximums; the two serif sizes scale fluidly with the `clamp()` values above.
+
+- Headings stop at `h3`. A page that needs `h4` should be split.
+- Measure: prose is capped at `spacing.measure` (42rem, about 68ch).
+- Use `font-variant-numeric: tabular-nums` wherever numbers align (tables, versions, sizes).
+- Sentence case everywhere. No uppercase eyebrows, no letter-spaced labels.
+
+## Layout
+
+Spacing follows a 0.25rem (4px) base. Token `n` equals `n × 0.25rem`: `spacing.4` is 1rem, `spacing.24` is 6rem. Use only the listed steps. Spacing is in rem so it grows with the reader's font size.
+
+- Landing page: a single column inside `spacing.container` (72rem). Gutters are `spacing.6`, `spacing.4` below 640px. Sections are `spacing.24` to `spacing.32` apart.
+- Docs pages: sidebar (`spacing.sidebar`), content (`minmax(0, 42rem)`), and an on-page table of contents (`spacing.toc`) shown only at 1280px and wider. Below 960px the sidebar collapses. Blocks inside docs are `spacing.6` to `spacing.8` apart.
+- Breakpoints: 640px, 768px, 960px, 1280px.
+- The mark divides a circle into a narrow left part and a wide right part, close to 1:2. Use that proportion where two columns of free width sit side by side: a label column to content, tool name to description. The docs sidebar keeps its fixed width.
+- Code blocks and tables stay in the content column and scroll horizontally instead of wrapping.
+
+## Elevation & Depth
+
+The site is flat. Depth comes from 1px `border` hairlines and the step from `bg` to `surface`. No `box-shadow`, no blur, no `backdrop-filter`. The only overlay is an optional search `<dialog>` with a `border-strong` frame over a backdrop of `ink` at 50%.
+
+## Shapes
+
+- Radius is `rounded.none` for every element: buttons, inputs, code, callouts, cards, focus rings.
+- The mark is the one round form on the site. It is an SVG path, never built with `border-radius`, and never repeated as decoration.
+- Borders are 1px. 2px is reserved for emphasis: the current item, link hover, the callout edge and the focus ring.
+- The vertical cut in the mark is the second motif: the active item in the sidebar and in tabs gets a 2px vertical bar set off by a small gap, like the gap in the mark.
+- Tools have no icons. A tool is identified by its name set in mono.
+
+## Motion & Micro-interaction
+
+Motion confirms an action. It never decorates.
+
+| Interaction | Token | Effect |
+| --- | --- | --- |
+| Hover on links, nav, buttons | - | Instant, no transition |
+| Button press | `motion.press` | `scale(0.97)` |
+| Copy confirmation | `motion.state-change` | Opacity crossfade of the label |
+| Dialog open | `motion.surface-enter` | Opacity and `scale(0.98)` to `1` |
+| Dialog close | `motion.surface-exit` | Opacity |
+| Theme change | - | Instant |
+
+- Animate only `transform` and `opacity`. Never use `transition: all`.
+- Under `prefers-reduced-motion: reduce`, drop every scale and translate and keep the opacity fades.
+- Put hover styles behind `@media (hover: hover) and (pointer: fine)`.
+- Never animate the logo, page load, scroll position (reveals, parallax), numbers or terminal text (no typing effects).
+
+## Voice & Content Strategy
+
+The copy reads like the tool READMEs: plain, specific and calm.
+
+- State what a tool does and what it does not do. "review has no model and no scores" is better than a claim of quality.
+- No hype or filler: no "blazing", "effortless", "AI-powered", "seamless", "next-generation".
+- Short sentences. Active voice. Sentence-case headings.
+- Tool names are always lowercase, including at the start of a sentence: `explore`, `digest`, `pin`, `review`. Libraries are `spine` and `syntax`. Tool names are set in mono everywhere except the docs page `h1`, which is the only place a tool name appears in the serif.
+- No tool is ever called `scout`. The initiative is scoutbin.
+- Commands are verbatim and runnable. Output samples are captured from a real run and never invented or edited for effect.
+- Version strings use `vX.Y.Z`. Pre-1.0 status is stated plainly.
+- Links say where they go ("pin on GitHub"), never "click here".
+
+## Components
+
+Only the components listed here exist. Build a new one only from existing tokens, then add it to this section.
+
+**Header.** `spacing.header` tall with a `border` bottom hairline. The logo is an inline SVG, 22 to 24px tall, on the left. The nav is on the right: Tools, Docs, GitHub and the theme toggle. The current page gets `aria-current="page"` and a 2px underline. The header is sticky on docs pages only, with a solid `bg`. Headings on those pages get `scroll-margin-top: calc(var(--space-header) + 1rem)` so anchor links do not land under the header.
+
+**Theme toggle.** One `<button>` that cycles system, light, dark. Its `aria-label` names the current state, for example "Theme: system".
+
+**Links.** Prose links are always underlined: `text` colour, `text-decoration-thickness: 1px`, `text-underline-offset: 0.2em`, 2px thick on hover. Nav and sidebar links have no underline at rest. External links get a trailing `↗` with `aria-hidden="true"`.
+
+**Buttons.** Two variants. Primary: `text` fill and `bg` label; on hover the fill becomes `text-muted`. Secondary: transparent with a 1px `border-strong` outline; on hover it fills with `surface-hover` and the border switches to `text`. Both use `typography.label`, are 2.5rem tall and have a touch target of at least 44px. At most one primary button per view. Icon-only buttons need an `aria-label`.
+
+**Code block.** `surface` background, 1px `border`, `typography.code`, `overflow-x: auto`, `tab-size: 4`. An optional filename bar sits above it in `small`, `text-muted`. Highlighting uses two tones: code in `text`, comments in `text-muted` italic, punctuation in `text-muted`. Diff lines use `add` and `del` with their glyphs.
+
+**Inline code.** Mono at 0.875em on `surface`, no border. Inside a link it keeps the link underline.
+
+**Terminal sample.** Styled like a code block and labelled "Terminal". The `$ ` prompt is added with CSS `::before` and `user-select: none`, so it is never copied. Commands are `text` and output is `text-muted`. No fake window chrome.
+
+**Install snippet.** Tabs hold only copyable one-line commands, one per channel the tool supports: Homebrew, Script (`install.sh` / `install.ps1`), npm (`@scoutbin`) and Chocolatey where a stable release exists. The Script tab links to the script source next to the command, so it can be read before it is piped into a shell. GitHub Releases and the GitHub Action appear below the tabs as plain links. Tabs use `role="tablist"` with arrow-key navigation, and the choice is remembered in `localStorage`. The copy button sits at the right with a visible label: "Copy", then "Copied" for 2 seconds, announced with `aria-live="polite"`. It copies the command only. If the Clipboard API fails, the command text is selected instead.
+
+**Tool list.** One block per tool in a grid of up to two columns, one column below 768px. Each block (`tool-card`) has a 1px `border` and holds the tool name in mono 400 at `h3` size, a one-line factual description and two or three lines of real output. The tool name is the only link; it covers the whole block with a stretched `::after`. On hover the block fills with `surface-hover`. On keyboard focus the focus ring is drawn around the whole block with `:has(a:focus-visible)`. `spine` and `syntax` appear separately as libraries, in a plain list.
+
+**Docs sidebar.** Sticky, with its own scroll. Group headings are the tool name in `label`. Items are `text-muted` at rest. The current item is `text` 600 with the gapped vertical bar. Below 960px it becomes `<details><summary>Contents</summary>` at the top of the content, without JavaScript.
+
+**Callout.** Two types: Note and Warning. `surface` background, 2px `text` left edge and a visible label in `label` style. No icons and no tints. At most one per screen.
+
+**Table.** Full width of the content column inside a scroll container. Text is left-aligned and numbers are right-aligned with `tabular-nums`. The header row uses `label` over a `border-strong` rule. Rows are separated by a `border` hairline, with no zebra stripes. In option tables the first column is mono.
+
+**Version badge.** Mono `small` text such as `v0.4.1`, 1px `border`, square corners. Stable and pre-release versions look the same; the version number says which it is.
+
+**Footer.** `border` top hairline, `small` `text-muted`. Contains the mark at 20px or larger, links to each tool, GitHub and the licence. No tagline.
+
+**Favicon.** The mark alone. At 16px the gap blurs, so the favicon SVG widens the gap to at least 1.5px.
+
+### Accessibility baseline
+
+- WCAG 2.2 AA at minimum: 4.5:1 for text, 3:1 for controls and focus indicators. The palette above meets this when used as documented.
+- Every interactive element is reachable and operable by keyboard and shows the focus ring. Never remove it.
+- Code blocks and table wrappers that scroll horizontally get `tabindex="0"`, an accessible name and the focus ring, so keyboard users can scroll them. Make sure `overflow` does not clip the ring's offset.
+- Use semantic HTML first: `<nav>`, `<main>`, `<details>`, `<dialog>`, real `<button>` and `<a>`. Add a skip link to the main content.
+- Headings follow outline order with one `h1` per page. Every heading in the docs has an anchor link.
+- Never use colour as the only signal.
+
+## Do's and Don'ts
+
+Do:
+
+- Use `ink` and `paper` and the neutral roles between them.
+- Show real commands and real captured output.
+- Keep prose links underlined and the focus ring visible.
+- Check every new colour pair against the contrast table before using it.
+- Keep light and dark themes in parity. Every role exists in both.
+
+Don't:
+
+- Add an accent colour, gradient, glow, shadow or blur.
+- Use colour outside code samples, or as the only signal.
+- Use the serif for anything except the logo, `display` and one `h1` per page.
+- Round corners, mix radii, or repeat the circle as decoration.
+- Use typing effects, fake window chrome, invented output or made-up benchmarks.
+- Animate on load or on scroll, or animate the logo.
+- Use uppercase eyebrows, section numbers or grid decoration.
+- Use `#000`, `#fff` or a third grey text level.
+- Write hype copy, or name anything `scout`.
