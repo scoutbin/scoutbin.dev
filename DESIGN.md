@@ -76,9 +76,9 @@ typography:
     letterSpacing: 0em
 rounded:
   none: 0px
-  sm: 4px
-  md: 6px
-  lg: 10px
+  sm: 2px
+  md: 3px
+  lg: 4px
 spacing:
   "1": 0.25rem
   "2": 0.5rem
@@ -257,9 +257,9 @@ The site is flat. Depth comes from 1px `border` hairlines and the step from `bg`
 
 - Radius comes from the `rounded` scale only:
   - `rounded.none`: header, footer, hairline rules, tables, library list and definition list rows and the 2px active-item bar, which keeps square ends.
-  - `rounded.sm` (4px): inline code, version badge, tabs (hover and selected fill), skip link, callout.
-  - `rounded.md` (6px): buttons (primary, secondary, Copy), code block and terminal, install command block, inputs.
-  - `rounded.lg` (10px): tool card, dialogs.
+  - `rounded.sm` (2px): inline code, version badge, tabs (hover and selected fill), skip link, callout.
+  - `rounded.md` (3px): buttons (primary, secondary, Copy), code block and terminal, install command block, inputs.
+  - `rounded.lg` (4px): tool card, dialogs.
 - A child's radius is never larger than its parent's. The Copy button and the command block are separate boxes and each keep their own radius. The focus ring follows the radius of its element, so it has no token.
 - The mark is the only circle on the site. It is an SVG path, never built with `border-radius`, and never repeated as decoration.
 - Borders are 1px. 2px is reserved for emphasis: the current item, link hover, the callout edge and the focus ring.
