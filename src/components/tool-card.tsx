@@ -18,7 +18,7 @@ export function ToolCard({ tool }: { tool: Tool }) {
           {tool.version ? (
             <span className="version">{tool.version}</span>
           ) : (
-            <span className="small muted">no release yet</span>
+            <span className="small muted">pre-release</span>
           )}
           <Stars count={tool.stars} />
         </div>

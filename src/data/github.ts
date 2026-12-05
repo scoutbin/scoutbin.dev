@@ -39,9 +39,11 @@ async function get<T>(path: string): Promise<T> {
 async function load(name: string): Promise<[string, RepoInfo]> {
   const [repo, releases] = await Promise.all([
     get<{ stargazers_count: number }>(name),
-    get<{ tag_name: string }[]>(`${name}/releases?per_page=1`),
+    get<{ tag_name: string; prerelease: boolean }[]>(
+      `${name}/releases?per_page=100`,
+    ),
   ]);
-  const [latest] = releases;
+  const latest = releases.find((release) => !release.prerelease);
   return [
     name,
     {

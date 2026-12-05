@@ -327,7 +327,7 @@ Only the components listed here exist. Build a new one only from existing tokens
 
 **Table.** Full width of the content column inside a scroll container. Text is left-aligned and numbers are right-aligned with `tabular-nums`. The header row uses `label` over a `border-strong` rule. Rows are separated by a `border` hairline, with no zebra stripes. In option tables the first column is mono.
 
-**Version badge.** Mono `small` text such as `v0.4.1`, 1px `border`, `rounded.sm`. Stable and pre-release versions look the same; the version number says which it is.
+**Version badge.** Mono `small` text such as `v0.4.1`, 1px `border`, `rounded.sm`. Shows the latest stable release only. A tool with no stable release shows `pre-release` as muted `small` text, without a border.
 
 **Error page.** Status code in `small` mono, an `h1` in the page-title style, one sentence and actions. 404 has a primary "Go to the home page". 500 has a primary "Try again" (reloads the page) and a secondary "Go to the home page". 503 has a primary "Try again" and a secondary "scoutbin on GitHub" (external). Pages are `noindex`.
 
