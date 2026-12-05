@@ -8,7 +8,7 @@ import { list, row } from "../components/list.ts";
 import { CodeBlock } from "../components/code-block.tsx";
 import { Stars } from "../components/stars.tsx";
 import type { Meta } from "../document.tsx";
-import { org } from "../data/site.ts";
+import { org, summary } from "../data/site.ts";
 import { libraries, tools } from "../data/tools.ts";
 
 export const meta: Meta = {
@@ -48,8 +48,7 @@ export default function Index() {
           Code, logs and system behaviour, as plain facts.
         </h1>
         <p className="mt-6 max-w-measure text-text-muted">
-          scoutbin makes small command-line tools. Each one reads something that
-          is already there and prints what it found as text you can read.
+          {summary}
         </p>
         <Actions>
           <Button variant="primary" href="#install">

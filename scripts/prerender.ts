@@ -2,7 +2,9 @@ import { createHash } from "node:crypto";
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { createServer } from "vite";
-import { SITE } from "../src/data/site.ts";
+import { SITE, org, summary } from "../src/data/site.ts";
+
+import type { Tool } from "../src/data/tools.ts";
 
 const dist = "dist";
 
@@ -72,6 +74,40 @@ try {
       `Canonical: ${SITE}/.well-known/security.txt`,
       "",
     ].join("\n"),
+  );
+
+  const { tools } = (await server.ssrLoadModule("/src/data/tools.ts")) as {
+    tools: Tool[];
+  };
+  const { fetchReadme } = (await server.ssrLoadModule(
+    "/src/data/github.ts",
+  )) as { fetchReadme: (name: string) => Promise<string> };
+  const header = `# scoutbin\n\n> ${summary}\n\n`;
+  const toolLinks = tools
+    .map((tool) => `- [${tool.name}](${tool.repo}): ${tool.fits}`)
+    .join("\n");
+  await writeFile(
+    join(dist, "llms.txt"),
+    `${header}Install commands for every tool are in the Install section of ${SITE}/#install.\n\n## Tools\n\n${toolLinks}\n\n## Optional\n\n- [Privacy](${SITE}/privacy)\n- [Terms](${SITE}/terms)\n- [scoutbin on GitHub](${org})\n- [Sitemap](${SITE}/sitemap.xml)\n`,
+  );
+  const sections = await Promise.all(
+    tools.map(async (tool) => {
+      const readme = (await fetchReadme(tool.name)).trim();
+      const install = [
+        tool.channels.homebrew,
+        tool.channels.script?.sh,
+        tool.channels.script?.ps1,
+        tool.channels.npm,
+        tool.channels.chocolatey,
+      ]
+        .filter(Boolean)
+        .join("\n");
+      return `## ${tool.name}\n\n${tool.fits}\n\nInstall:\n\n\`\`\`sh\n${install}\n\`\`\`\n\n${readme}\n`;
+    }),
+  );
+  await writeFile(
+    join(dist, "llms-full.txt"),
+    `${header}${sections.join("\n")}`,
   );
   await rm(join(dist, ".vite"), { recursive: true });
 } finally {

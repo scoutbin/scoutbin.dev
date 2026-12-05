@@ -8,23 +8,25 @@ export type RepoInfo = {
   version: string | null;
 };
 
+const JSON_TYPE = "application/vnd.github+json";
+const RAW_TYPE = "application/vnd.github.raw+json";
+
 const headers: Record<string, string> = {
-  Accept: "application/vnd.github+json",
   "User-Agent": "scoutbin.dev-build",
 };
 if (process.env.GITHUB_TOKEN)
   headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
 
-async function get<T>(path: string): Promise<T> {
+async function request(path: string, accept: string): Promise<Response> {
   const url = `${API}/${path}`;
   let failure: Error | undefined;
   for (let attempt = 0; attempt < ATTEMPTS; attempt++) {
     try {
       const res = await fetch(url, {
-        headers,
+        headers: { ...headers, Accept: accept },
         signal: AbortSignal.timeout(10_000),
       });
-      if (res.ok) return (await res.json()) as T;
+      if (res.ok) return res;
       failure = new Error(
         `GitHub request failed: ${url} returned ${res.status}`,
       );
@@ -34,6 +36,14 @@ async function get<T>(path: string): Promise<T> {
     }
   }
   throw failure;
+}
+
+async function get<T>(path: string): Promise<T> {
+  return (await (await request(path, JSON_TYPE)).json()) as T;
+}
+
+export async function fetchReadme(name: string): Promise<string> {
+  return (await request(`${name}/readme`, RAW_TYPE)).text();
 }
 
 async function load(name: string): Promise<[string, RepoInfo]> {
