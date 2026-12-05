@@ -1,7 +1,7 @@
 ---
 version: alpha
 name: scoutbin
-description: Monochrome, editorial and technical. Ink on paper, sharp edges, real output, nothing that moves without a reason.
+description: Monochrome, editorial and technical. Ink on paper, small fixed radii, real output, nothing that moves without a reason.
 colors:
   ink: "#111214"
   paper: "#F5F4F0"
@@ -76,6 +76,9 @@ typography:
     letterSpacing: 0em
 rounded:
   none: 0px
+  sm: 4px
+  md: 6px
+  lg: 10px
 spacing:
   "1": 0.25rem
   "2": 0.5rem
@@ -110,7 +113,7 @@ components:
     backgroundColor: "{colors.light.text}"
     textColor: "{colors.light.bg}"
     typography: "{typography.label}"
-    rounded: "{rounded.none}"
+    rounded: "{rounded.md}"
     height: 2.5rem
     padding: 0 1rem
   button-primary-hover:
@@ -119,7 +122,7 @@ components:
     backgroundColor: transparent
     textColor: "{colors.light.text}"
     typography: "{typography.label}"
-    rounded: "{rounded.none}"
+    rounded: "{rounded.md}"
     height: 2.5rem
     padding: 0 1rem
   button-secondary-hover:
@@ -127,7 +130,7 @@ components:
   tool-card:
     backgroundColor: "{colors.light.bg}"
     textColor: "{colors.light.text}"
-    rounded: "{rounded.none}"
+    rounded: "{rounded.lg}"
     padding: 1.5rem
   tool-card-hover:
     backgroundColor: "{colors.light.surface-hover}"
@@ -135,18 +138,20 @@ components:
     backgroundColor: "{colors.light.surface}"
     textColor: "{colors.light.text}"
     typography: "{typography.code}"
-    rounded: "{rounded.none}"
+    rounded: "{rounded.md}"
     padding: 1rem 1.25rem
   code-inline:
     backgroundColor: "{colors.light.surface}"
     textColor: "{colors.light.text}"
-    rounded: "{rounded.none}"
+    rounded: "{rounded.sm}"
     padding: 0.1em 0.3em
   callout:
     backgroundColor: "{colors.light.surface}"
     textColor: "{colors.light.text}"
-    rounded: "{rounded.none}"
+    rounded: "{rounded.sm}"
     padding: 1rem 1.25rem
+  version-badge:
+    rounded: "{rounded.sm}"
   header:
     backgroundColor: "{colors.light.bg}"
     height: "{spacing.header}"
@@ -164,7 +169,7 @@ Principles:
 
 - **Ink on paper.** Two poles, `ink` and `paper`, with a few neutral steps between them. No accent colour.
 - **Facts over decoration.** Show real commands and real output. Every element must carry information or structure.
-- **One round form.** The split-circle mark is the only curve on the site. Everything else has square corners.
+- **One round form.** The split-circle mark is the only circle on the site. Everything else uses the small fixed radii of the `rounded` scale. Nothing is pill-shaped or circular.
 - **Still by default.** Motion only confirms an action the reader took.
 - **Built to last.** Use system features and a few self-hosted fonts. No trends that date the site.
 
@@ -172,7 +177,7 @@ Audience: developers reading on a laptop or phone, often in a dark editor theme.
 
 ### Theming
 
-Every colour role exists in both `light` and `dark` with the same name. Components reference roles, not modes. The `light` values in component tokens are placeholders; at runtime each role resolves to the active mode. Map tokens to CSS custom properties one to one: `colors.light.text-muted` and `colors.dark.text-muted` both become `--color-text-muted`, `spacing.4` becomes `--space-4`, `rounded.none` becomes `--radius-none`.
+Every colour role exists in both `light` and `dark` with the same name. Components reference roles, not modes. The `light` values in component tokens are placeholders; at runtime each role resolves to the active mode. Map tokens to CSS custom properties one to one: `colors.light.text-muted` and `colors.dark.text-muted` both become `--color-text-muted`, `spacing.4` becomes `--space-4`, `rounded.md` becomes `--radius-md`.
 
 The theme follows `prefers-color-scheme`. A toggle in the header (system, light, dark) can override it, stored in `localStorage` and applied by an inline script in `<head>` before first paint. Theme changes never animate.
 
@@ -250,8 +255,13 @@ The site is flat. Depth comes from 1px `border` hairlines and the step from `bg`
 
 ## Shapes
 
-- Radius is `rounded.none` for every element: buttons, inputs, code, callouts, cards, focus rings.
-- The mark is the one round form on the site. It is an SVG path, never built with `border-radius`, and never repeated as decoration.
+- Radius comes from the `rounded` scale only:
+  - `rounded.none`: header, footer, hairline rules, tables, library list rows and the 2px active-item bar, which keeps square ends.
+  - `rounded.sm` (4px): inline code, version badge, tabs (hover and selected fill), skip link, callout.
+  - `rounded.md` (6px): buttons (primary, secondary, Copy), code block and terminal, install command block, inputs.
+  - `rounded.lg` (10px): tool card, dialogs.
+- A child's radius is never larger than its parent's. The Copy button and the command block are separate boxes and each keep their own radius. The focus ring follows the radius of its element, so it has no token.
+- The mark is the only circle on the site. It is an SVG path, never built with `border-radius`, and never repeated as decoration.
 - Borders are 1px. 2px is reserved for emphasis: the current item, link hover, the callout edge and the focus ring.
 - The vertical cut in the mark is the second motif: the active item in the sidebar and in tabs gets a 2px vertical bar set off by a small gap, like the gap in the mark.
 - Tools have no icons. A tool is identified by its name set in mono.
@@ -315,7 +325,7 @@ Only the components listed here exist. Build a new one only from existing tokens
 
 **Table.** Full width of the content column inside a scroll container. Text is left-aligned and numbers are right-aligned with `tabular-nums`. The header row uses `label` over a `border-strong` rule. Rows are separated by a `border` hairline, with no zebra stripes. In option tables the first column is mono.
 
-**Version badge.** Mono `small` text such as `v0.4.1`, 1px `border`, square corners. Stable and pre-release versions look the same; the version number says which it is.
+**Version badge.** Mono `small` text such as `v0.4.1`, 1px `border`, `rounded.sm`. Stable and pre-release versions look the same; the version number says which it is.
 
 **Error page.** Status code in `small` mono, an `h1` in the page-title style, one sentence and actions. 404 has a primary "Go to the home page". 500 has a primary "Try again" (reloads the page) and a secondary "Go to the home page". 503 has a primary "Try again" and a secondary "scoutbin on GitHub" (external). Pages are `noindex`.
 
@@ -347,7 +357,7 @@ Don't:
 - Add an accent colour, gradient, glow, shadow or blur.
 - Use colour outside code samples, or as the only signal.
 - Use the serif for anything except the logo, `display` and one `h1` per page.
-- Round corners, mix radii, or repeat the circle as decoration.
+- Use radii outside the `rounded` scale, pill or circular shapes, or repeat the circle as decoration.
 - Use typing effects, fake window chrome, invented output or made-up benchmarks.
 - Animate on load or on scroll, or animate the logo.
 - Use uppercase eyebrows, section numbers or grid decoration.

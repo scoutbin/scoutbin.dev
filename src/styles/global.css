@@ -73,6 +73,9 @@
   --color-del: #9a3a32;
 
   --radius-none: 0px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -234,6 +237,7 @@
   }
 
   .skip-link {
+    border-radius: var(--radius-sm);
     position: absolute;
     left: var(--space-4);
     top: var(--space-2);
@@ -432,6 +436,7 @@
 
   /* Buttons */
   .btn {
+    border-radius: var(--radius-md);
     position: relative;
     display: inline-flex;
     align-items: center;
@@ -491,6 +496,7 @@
     }
   }
   .tool-card {
+    border-radius: var(--radius-lg);
     position: relative;
     display: flex;
     flex-direction: column;
@@ -563,6 +569,7 @@
     }
   }
   .version {
+    border-radius: var(--radius-sm);
     padding: 0 var(--space-2);
     border: 1px solid var(--color-border);
     font-family: var(--font-mono);
@@ -572,6 +579,7 @@
 
   /* Code */
   .code-block {
+    border-radius: var(--radius-md);
     min-width: 0;
     margin: 0;
     padding: var(--space-4) var(--space-3);
@@ -588,6 +596,7 @@
     }
   }
   .inline-code {
+    border-radius: var(--radius-sm);
     padding: 0.1em 0.3em;
     background: var(--color-surface);
     font-size: 0.875em;
@@ -623,6 +632,7 @@
     margin-bottom: var(--space-3);
   }
   .install [role="tab"] {
+    border-radius: var(--radius-sm);
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
@@ -642,6 +652,7 @@
     padding-inline-start: 0;
   }
   .install [role="tab"]::before {
+    border-radius: var(--radius-none);
     content: "";
     width: 2px;
     height: 1em;
