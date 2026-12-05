@@ -10,7 +10,11 @@ export function ExternalLink({
   return (
     <a {...props} target="_blank" rel="noopener noreferrer">
       {children}
-      {arrow && <span aria-hidden="true"> ↗</span>}
+      {arrow && (
+        <span aria-hidden="true" className="ext">
+          ↗
+        </span>
+      )}
       <span className="sr-only"> (opens in a new tab)</span>
     </a>
   );

@@ -1,9 +1,6 @@
 {
   "name": "scoutbin.dev",
   "private": true,
-  "publishConfig": {
-    "access": "restricted"
-  },
   "type": "module",
   "packageManager": "pnpm@12.16.1",
   "scripts": {

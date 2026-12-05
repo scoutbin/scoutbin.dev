@@ -15,13 +15,21 @@ export function ToolCard({ tool }: { tool: Tool }) {
           </ExternalLink>
         </h3>
         <div className="tool-meta">
-          {tool.version && <span className="version">{tool.version}</span>}
+          {tool.version ? (
+            <span className="version">{tool.version}</span>
+          ) : (
+            <span className="small muted">no release yet</span>
+          )}
           <Stars count={tool.stars} />
         </div>
       </div>
       <p>{tool.description}</p>
       {sample.output.length > 0 && (
-        <Terminal command={sample.command} output={sample.output} />
+        <Terminal
+          name={tool.name}
+          command={sample.command}
+          output={sample.output}
+        />
       )}
     </li>
   );

@@ -1,5 +1,7 @@
-const API = "https://api.github.com/repos/scoutbin";
-const REPOS = ["explore", "digest", "pin", "review", "spine", "syntax"];
+import { org } from "./site.ts";
+
+const API = `https://api.github.com/repos${new URL(org).pathname}`;
+const ATTEMPTS = 2;
 
 export type RepoInfo = {
   stars: number;
@@ -15,15 +17,23 @@ if (process.env.GITHUB_TOKEN)
 
 async function get<T>(path: string): Promise<T> {
   const url = `${API}/${path}`;
-  let res: Response;
-  try {
-    res = await fetch(url, { headers });
-  } catch (error) {
-    throw new Error(`GitHub request failed: ${url}`, { cause: error });
+  let failure: Error | undefined;
+  for (let attempt = 0; attempt < ATTEMPTS; attempt++) {
+    try {
+      const res = await fetch(url, {
+        headers,
+        signal: AbortSignal.timeout(10_000),
+      });
+      if (res.ok) return (await res.json()) as T;
+      failure = new Error(
+        `GitHub request failed: ${url} returned ${res.status}`,
+      );
+      if (res.status < 500) break;
+    } catch (error) {
+      failure = new Error(`GitHub request failed: ${url}`, { cause: error });
+    }
   }
-  if (!res.ok)
-    throw new Error(`GitHub request failed: ${url} returned ${res.status}`);
-  return (await res.json()) as T;
+  throw failure;
 }
 
 async function load(name: string): Promise<[string, RepoInfo]> {
@@ -41,6 +51,8 @@ async function load(name: string): Promise<[string, RepoInfo]> {
   ];
 }
 
-export const repos: Record<string, RepoInfo> = Object.fromEntries(
-  await Promise.all(REPOS.map(load)),
-);
+export async function fetchRepos(
+  names: string[],
+): Promise<Record<string, RepoInfo>> {
+  return Object.fromEntries(await Promise.all(names.map(load)));
+}

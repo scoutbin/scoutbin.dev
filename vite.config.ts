@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, type Plugin } from "vite";
 
@@ -14,6 +15,8 @@ function devPages(): Plugin {
       return () => {
         server.middlewares.use(async (req, res, next) => {
           const path = new URL(req.url ?? "/", "http://localhost").pathname;
+          const page = path === "/" ? "index" : path.slice(1);
+          if (!existsSync(`src/pages/${page}.tsx`)) return next();
           const { paths, render } = await server.ssrLoadModule(
             "/src/entry-server.tsx",
           );
@@ -23,6 +26,7 @@ function devPages(): Plugin {
             render(path, {
               js: ["/" + entries.main],
               css: ["/" + entries.styles],
+              fonts: [],
             }),
           );
           res.setHeader("Content-Type", "text/html");

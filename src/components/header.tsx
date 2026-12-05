@@ -1,7 +1,7 @@
 import { ExternalLink } from "./external-link.tsx";
 import { Logo } from "./logo.tsx";
 import { ThemeToggle } from "./theme-toggle.tsx";
-import { org } from "../data/tools.ts";
+import { org } from "../data/site.ts";
 
 export function Header() {
   return (

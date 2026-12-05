@@ -1,6 +1,5 @@
-import { repos } from "./github.ts";
-
-const ORG = "https://github.com/scoutbin";
+import { fetchRepos } from "./github.ts";
+import { org } from "./site.ts";
 
 export type Channels = {
   homebrew?: string;
@@ -32,27 +31,18 @@ function channelsFor(name: string): Channels {
     script: {
       sh: `curl -fsSL https://sct.sh/${name} | sh`,
       ps1: `irm https://sct.sh/${name} | iex`,
-      source: `${ORG}/${name}/blob/main`,
+      source: `${org}/${name}/blob/main`,
     },
     npm: `npm install -g @scoutbin/${name}`,
     chocolatey: `choco install scoutbin-${name}`,
   };
 }
 
-function releaseOf(name: string) {
-  const { stars, version } = repos[name];
-  return { version, stars, channels: channelsFor(name) };
-}
-
-export const org = ORG;
-
-export const tools: Tool[] = [
+const toolSpecs = [
   {
     name: "explore",
     description:
       "Maps a codebase and finds symbols, references and outlines, so a person or an agent reads less to find more.",
-    repo: `${ORG}/explore`,
-    ...releaseOf("explore"),
     sample: {
       command: "explore find resolve",
       output: [
@@ -66,8 +56,6 @@ export const tools: Tool[] = [
     name: "digest",
     description:
       "Turns JSON, logfmt or plain-text logs into readable facts: levels, time span and repeating errors with where they occur.",
-    repo: `${ORG}/digest`,
-    ...releaseOf("digest"),
     sample: {
       command: "digest app.log",
       output: [
@@ -82,8 +70,6 @@ export const tools: Tool[] = [
     name: "pin",
     description:
       "Records what a command does on the system into a lockfile you commit, so behaviour changes show up in review. It is not a security boundary.",
-    repo: `${ORG}/pin`,
-    ...releaseOf("pin"),
     sample: {
       command: "pin record echo hi",
       output: [
@@ -98,8 +84,6 @@ export const tools: Tool[] = [
     name: "review",
     description:
       "Turns a git change into deterministic facts: what changed and what to look at first. It has no model, no scores and no pass or fail.",
-    repo: `${ORG}/review`,
-    ...releaseOf("review"),
     sample: {
       command: "review HEAD~3..HEAD",
       output: [
@@ -113,19 +97,32 @@ export const tools: Tool[] = [
   },
 ];
 
-export const libraries: Library[] = [
+const librarySpecs = [
   {
     name: "spine",
     description:
       "The shared core of the tools: a Go module and the workflows that test and release them.",
-    repo: `${ORG}/spine`,
-    stars: repos["spine"].stars,
   },
   {
     name: "syntax",
     description:
       "Symbol extraction with tree-sitter grammars compiled to WebAssembly. No cgo.",
-    repo: `${ORG}/syntax`,
-    stars: repos["syntax"].stars,
   },
 ];
+
+const repos = await fetchRepos(
+  [...toolSpecs, ...librarySpecs].map((spec) => spec.name),
+);
+
+export const tools: Tool[] = toolSpecs.map((spec) => ({
+  ...spec,
+  repo: `${org}/${spec.name}`,
+  ...repos[spec.name],
+  channels: channelsFor(spec.name),
+}));
+
+export const libraries: Library[] = librarySpecs.map((spec) => ({
+  ...spec,
+  repo: `${org}/${spec.name}`,
+  stars: repos[spec.name].stars,
+}));

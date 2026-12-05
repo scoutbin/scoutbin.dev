@@ -22,21 +22,30 @@ function apply(mode: Mode) {
   }
 }
 
-function show(button: HTMLElement, mode: Mode) {
-  button.textContent = mode;
-  button.setAttribute("aria-label", `Theme: ${mode}`);
+function syncThemeColor(mode: Mode) {
+  for (const meta of document.querySelectorAll<HTMLMetaElement>(
+    'meta[name="theme-color"]',
+  )) {
+    const scheme = meta.dataset.scheme!;
+    meta.media =
+      mode === "system"
+        ? `(prefers-color-scheme: ${scheme})`
+        : mode === scheme
+          ? "all"
+          : "not all";
+  }
 }
 
 export function initTheme() {
+  let mode = stored();
+  syncThemeColor(mode);
   for (const button of document.querySelectorAll<HTMLElement>(
     "[data-theme-toggle]",
   )) {
-    let mode = stored();
-    show(button, mode);
     button.addEventListener("click", () => {
       mode = modes[(modes.indexOf(mode) + 1) % modes.length];
       apply(mode);
-      show(button, mode);
+      syncThemeColor(mode);
     });
   }
 }

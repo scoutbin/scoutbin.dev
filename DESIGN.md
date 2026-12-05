@@ -291,9 +291,9 @@ The copy reads like the tool READMEs: plain, specific and calm.
 
 Only the components listed here exist. Build a new one only from existing tokens, then add it to this section.
 
-**Header.** `spacing.header` tall with a `border` bottom hairline. The logo is an inline SVG, 22 to 24px tall, on the left. The nav is on the right: Tools, Docs, GitHub and the theme toggle. The current page gets `aria-current="page"` and a 2px underline. The header is sticky on docs pages only, with a solid `bg`. Headings on those pages get `scroll-margin-top: calc(var(--space-header) + 1rem)` so anchor links do not land under the header.
+**Header.** `spacing.header` tall with a `border` bottom hairline. The logo is an inline SVG, 22 to 24px tall, on the left. The nav is on the right: Tools, Docs, GitHub and the theme toggle. The current page gets `aria-current="page"` and a 2px underline. From 960px the header is sticky (`top: 0`, solid `bg`, above the content); below that it scrolls away. `html` gets `scroll-padding-top: calc(var(--space-header) + var(--space-4))` from 960px, so anchor links do not land under the header. Scroll offset is set only there, never on headings.
 
-**Theme toggle.** One `<button>` that cycles system, light, dark. Its `aria-label` names the current state, for example "Theme: system".
+**Theme toggle.** One `<button>` that cycles system, light, dark. Its visible text names the current state: "Theme: System", "Theme: Light" or "Theme: Dark". CSS picks the label from `data-theme` on `<html>`, so the stored choice shows on first paint without JavaScript. No separate `aria-label`.
 
 **Links.** Prose links are always underlined: `text` colour, `text-decoration-thickness: 1px`, `text-underline-offset: 0.2em`, 2px thick on hover. Nav and sidebar links have no underline at rest. External links get a trailing `↗` with `aria-hidden="true"`.
 
@@ -305,7 +305,7 @@ Only the components listed here exist. Build a new one only from existing tokens
 
 **Terminal sample.** Styled like a code block and labelled "Terminal". The `$ ` prompt is added with CSS `::before` and `user-select: none`, so it is never copied. Commands are `text` and output is `text-muted`. No fake window chrome.
 
-**Install snippet.** Tabs hold only copyable one-line commands, one per channel the tool supports: Homebrew, Script (`install.sh` / `install.ps1`), npm (`@scoutbin`) and Chocolatey where a stable release exists. The Script tab links to the script source next to the command, so it can be read before it is piped into a shell. GitHub Releases and the GitHub Action appear below the tabs as plain links. Tabs use `role="tablist"` with arrow-key navigation, and the choice is remembered in `localStorage`. The copy button sits at the right with a visible label: "Copy", then "Copied" for 2 seconds, announced with `aria-live="polite"`. It copies the command only. If the Clipboard API fails, the command text is selected instead.
+**Install snippet.** Shows one command at a time. Two small tablists sit under the section heading: the tool (mono names) and the channel (Homebrew, Script, PowerShell, npm, Chocolatey). Below them is a single row with the copyable one-line command and a copy button. A tool that lacks the selected channel shows "not on <channel>" in `text-muted`. On the Script and PowerShell channels a "Read the script first" link to the script source sits under the row, so it can be read before it is piped into a shell. A `small` line under that links to the selected tool's GitHub Releases. Every tool and channel combination is prerendered as a hidden panel; the default is the first tool and Homebrew, so it works without JavaScript. Both tablists use `role="tablist"` with roving tabindex and arrow-key navigation, and each choice is remembered in `localStorage` (`install-tool`, `install-channel`). The first tab has no inline-start padding, so it aligns with the content edge. The copy button sits at the right with a visible label: "Copy", then "Copied" for 2 seconds, announced with `aria-live="polite"`. It copies the command only. If the Clipboard API fails, the command text is selected and "Copy failed, command selected" is announced.
 
 **Tool list.** One block per tool in a grid of up to two columns, one column below 768px. Each block (`tool-card`) has a 1px `border` and holds the tool name in mono 400 at `h3` size, a one-line factual description and two or three lines of real output. The tool name is the only link; it covers the whole block with a stretched `::after`. On hover the block fills with `surface-hover`. On keyboard focus the focus ring is drawn around the whole block with `:has(a:focus-visible)`. `spine` and `syntax` appear separately as libraries, in a plain list.
 
@@ -316,6 +316,8 @@ Only the components listed here exist. Build a new one only from existing tokens
 **Table.** Full width of the content column inside a scroll container. Text is left-aligned and numbers are right-aligned with `tabular-nums`. The header row uses `label` over a `border-strong` rule. Rows are separated by a `border` hairline, with no zebra stripes. In option tables the first column is mono.
 
 **Version badge.** Mono `small` text such as `v0.4.1`, 1px `border`, square corners. Stable and pre-release versions look the same; the version number says which it is.
+
+**Error page.** Status code in `small` mono, an `h1` in the page-title style, one sentence and actions. 404 has a primary "Go to the home page". 500 has a primary "Try again" (reloads the page) and a secondary "Go to the home page". 503 has a primary "Try again" and a secondary "scoutbin on GitHub" (external). Pages are `noindex`.
 
 **Footer.** `border` top hairline, `small` `text-muted`. Contains the mark at 20px or larger with `© <year> scoutbin` beside it (the build year), links to each tool, GitHub, privacy, terms and the licence. No tagline.
 

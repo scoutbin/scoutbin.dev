@@ -2,11 +2,12 @@ import { createHash } from "node:crypto";
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { createServer } from "vite";
+import { SITE } from "../src/data/site.ts";
 
-const SITE = "https://scoutbin.dev";
 const dist = "dist";
 
 type ManifestEntry = { file: string; css?: string[] };
+const preloadedFonts = ["ibm-plex-sans-400", "gloock-400"];
 const manifest: Record<string, ManifestEntry> = JSON.parse(
   await readFile(join(dist, ".vite/manifest.json"), "utf8"),
 );
@@ -15,6 +16,11 @@ const styles = manifest["src/styles/global.css"];
 const assets = {
   js: [`/${main.file}`],
   css: [...(main.css ?? []), styles.file].map((file) => `/${file}`),
+  fonts: preloadedFonts.map((font) => {
+    const entry = manifest[`src/fonts/${font}.woff2`];
+    if (!entry) throw new Error(`font ${font} missing from the manifest`);
+    return `/${entry.file}`;
+  }),
 };
 
 const server = await createServer({
@@ -36,10 +42,10 @@ try {
   const hash = createHash("sha256").update(themeScript).digest("base64");
   const headersFile = join(dist, "_headers");
   const headers = await readFile(headersFile, "utf8");
-  await writeFile(
-    headersFile,
-    headers.replace("{{THEME_SCRIPT_HASH}}", `sha256-${hash}`),
-  );
+  const placeholder = "{{THEME_SCRIPT_HASH}}";
+  if (!headers.includes(placeholder))
+    throw new Error(`${placeholder} missing from _headers`);
+  await writeFile(headersFile, headers.replace(placeholder, `sha256-${hash}`));
 
   const urls = (indexedPaths as string[])
     .map((path) => `  <url><loc>${SITE}${path}</loc></url>`)

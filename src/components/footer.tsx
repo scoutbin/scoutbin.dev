@@ -1,6 +1,7 @@
 import { Logo } from "./logo.tsx";
 import { ExternalLink } from "./external-link.tsx";
-import { org, tools } from "../data/tools.ts";
+import { org } from "../data/site.ts";
+import { tools } from "../data/tools.ts";
 
 const year = new Date().getFullYear();
 

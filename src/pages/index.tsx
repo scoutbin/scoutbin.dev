@@ -4,7 +4,8 @@ import { InstallSnippet } from "../components/install-snippet.tsx";
 import { Stars } from "../components/stars.tsx";
 import { ToolCard } from "../components/tool-card.tsx";
 import type { Meta } from "../document.tsx";
-import { libraries, org, tools } from "../data/tools.ts";
+import { org } from "../data/site.ts";
+import { libraries, tools } from "../data/tools.ts";
 
 export const meta: Meta = {
   title: "scoutbin: plain facts from code, logs and system behaviour",
@@ -45,20 +46,10 @@ export default function Index() {
 
       <section className="container section" aria-labelledby="install">
         <h2 id="install">Install</h2>
-        <p className="prose">Pick a channel; the choice is remembered.</p>
-        <div className="install-list">
-          {tools.map((tool) => (
-            <div key={tool.name}>
-              <h3 className="mono">{tool.name}</h3>
-              <InstallSnippet name={tool.name} channels={tool.channels} />
-              <p className="small">
-                <ExternalLink href={`${tool.repo}/releases`}>
-                  {tool.name} on GitHub Releases
-                </ExternalLink>
-              </p>
-            </div>
-          ))}
-        </div>
+        <p className="prose">
+          Pick a tool and a channel; the choice is remembered.
+        </p>
+        <InstallSnippet tools={tools} />
       </section>
 
       <section className="container section" aria-labelledby="libraries">

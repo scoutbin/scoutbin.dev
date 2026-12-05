@@ -1,41 +1,47 @@
-const KEY = "install-channel";
+const tabsOf = (list: HTMLElement) => [
+  ...list.querySelectorAll<HTMLElement>('[role="tab"]'),
+];
 
-function select(list: HTMLElement, channel: string): boolean {
-  const tabs = [...list.querySelectorAll<HTMLElement>('[role="tab"]')];
-  if (!tabs.some((tab) => tab.dataset.channel === channel)) return false;
-  for (const tab of tabs) {
-    const on = tab.dataset.channel === channel;
-    tab.setAttribute("aria-selected", String(on));
-    tab.tabIndex = on ? 0 : -1;
-    const panel = document.getElementById(tab.getAttribute("aria-controls")!);
-    if (panel) panel.hidden = !on;
+function mark(list: HTMLElement, selected: HTMLElement) {
+  for (const tab of tabsOf(list)) {
+    tab.setAttribute("aria-selected", String(tab === selected));
+    tab.tabIndex = tab === selected ? 0 : -1;
   }
-  return true;
 }
 
 export function initTabs() {
   const lists = [
-    ...document.querySelectorAll<HTMLElement>('[data-tabs] [role="tablist"]'),
+    ...document.querySelectorAll<HTMLElement>('[role="tablist"][data-field]'),
   ];
+  const panels = document.querySelectorAll<HTMLElement>('[role="tabpanel"]');
+  const keyOf = (list: HTMLElement) => `install-${list.dataset.field}`;
 
-  const selectAll = (channel: string) => {
-    for (const list of lists) select(list, channel);
+  const showPanel = () => {
+    const chosen = lists.map((list) => [
+      list.dataset.field!,
+      list.querySelector<HTMLElement>('[aria-selected="true"]')!.dataset.value,
+    ]);
+    for (const panel of panels)
+      panel.hidden = !chosen.every(
+        ([field, value]) => panel.dataset[field!] === value,
+      );
   };
 
-  try {
-    const saved = localStorage.getItem(KEY);
-    if (saved) selectAll(saved);
-  } catch {
-    // Storage can be blocked; the first tab stays selected.
-  }
-
   for (const list of lists) {
-    const tabs = [...list.querySelectorAll<HTMLElement>('[role="tab"]')];
+    try {
+      const saved = localStorage.getItem(keyOf(list));
+      const tab = tabsOf(list).find((t) => t.dataset.value === saved);
+      if (tab) mark(list, tab);
+    } catch {
+      // Storage can be blocked; the first tab stays selected.
+    }
+
     const choose = (tab: HTMLElement) => {
-      selectAll(tab.dataset.channel!);
+      mark(list, tab);
+      showPanel();
       tab.focus();
       try {
-        localStorage.setItem(KEY, tab.dataset.channel!);
+        localStorage.setItem(keyOf(list), tab.dataset.value!);
       } catch {
         // Not remembered; the choice still applies on this page.
       }
@@ -47,6 +53,7 @@ export function initTabs() {
       if (tab) choose(tab);
     });
     list.addEventListener("keydown", (event) => {
+      const tabs = tabsOf(list);
       const current = tabs.indexOf(document.activeElement as HTMLElement);
       if (current < 0) return;
       const target = {
@@ -60,4 +67,5 @@ export function initTabs() {
       choose(tabs[target]);
     });
   }
+  showPanel();
 }
