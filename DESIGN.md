@@ -317,7 +317,7 @@ Only the components listed here exist. Build a new one only from existing tokens
 
 **Version badge.** Mono `small` text such as `v0.4.1`, 1px `border`, square corners. Stable and pre-release versions look the same; the version number says which it is.
 
-**Footer.** `border` top hairline, `small` `text-muted`. Contains the mark at 20px or larger, links to each tool, GitHub and the licence. No tagline.
+**Footer.** `border` top hairline, `small` `text-muted`. Contains the mark at 20px or larger with `© <year> scoutbin` beside it (the build year), links to each tool, GitHub, privacy, terms and the licence. No tagline.
 
 **Favicon.** The mark alone. At 16px the gap blurs, so the favicon SVG widens the gap to at least 1.5px.
 
