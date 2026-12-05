@@ -44,6 +44,28 @@ export default function Index() {
         </ul>
       </section>
 
+      <section className="container section" aria-labelledby="lifecycle">
+        <h2 id="lifecycle">Where each tool fits</h2>
+        <dl className="stage-list">
+          {tools.map((tool) => (
+            <div key={tool.name}>
+              <dt>{tool.stage}</dt>
+              <dd>
+                <a href={`#tool-${tool.name}`} className="mono">
+                  {tool.name}
+                </a>
+                <span>{tool.fits}</span>
+                <code className="inline-code">{tool.sample.command}</code>
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <p className="prose">
+          Every tool prints plain text. People and agents can read it, and it
+          works the same on a laptop and in CI.
+        </p>
+      </section>
+
       <section className="container section" aria-labelledby="install">
         <h2 id="install">Install</h2>
         <p className="prose">

@@ -6,7 +6,7 @@ import { Terminal } from "./terminal.tsx";
 export function ToolCard({ tool }: { tool: Tool }) {
   const { sample } = tool;
   return (
-    <li className="tool-card">
+    <li className="tool-card" id={`tool-${tool.name}`}>
       <div className="tool-card-head">
         <h3>
           <ExternalLink href={tool.repo} arrow={false}>

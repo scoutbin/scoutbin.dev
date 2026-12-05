@@ -11,6 +11,8 @@ export type Channels = {
 export type Tool = {
   name: string;
   description: string;
+  stage: string;
+  fits: string;
   repo: string;
   version: string | null;
   stars: number;
@@ -41,6 +43,9 @@ function channelsFor(name: string): Channels {
 const toolSpecs = [
   {
     name: "explore",
+    stage: "Develop",
+    fits:
+      "Find symbols, references and outlines before you change code.",
     description:
       "Maps a codebase and finds symbols, references and outlines, so a person or an agent reads less to find more.",
     sample: {
@@ -53,35 +58,10 @@ const toolSpecs = [
     },
   },
   {
-    name: "digest",
-    description:
-      "Turns JSON, logfmt or plain-text logs into readable facts: levels, time span and repeating errors with where they occur.",
-    sample: {
-      command: "digest app.log",
-      output: [
-        "ERROR  2 records, 1 group",
-        "  2  db timeout after <num>",
-        "     10:00:05.000 → 10:00:09.000  app.log:2 → 3",
-        "     e.g. db timeout after 30s",
-      ],
-    },
-  },
-  {
-    name: "pin",
-    description:
-      "Records what a command does on the system into a lockfile you commit, so behaviour changes show up in review. It is not a security boundary.",
-    sample: {
-      command: "pin record echo hi",
-      output: [
-        "hi",
-        "reason: network not observed on macOS",
-        "reason: lock not written",
-        "pin record: incomplete (exit 0, lock pin.lock)",
-      ],
-    },
-  },
-  {
     name: "review",
+    stage: "Review",
+    fits:
+      "See what a change touches and what to look at first.",
     description:
       "Turns a git change into deterministic facts: what changed and what to look at first. It has no model, no scores and no pass or fail.",
     sample: {
@@ -95,7 +75,42 @@ const toolSpecs = [
       ],
     },
   },
+  {
+    name: "pin",
+    stage: "Install and CI",
+    fits:
+      "Record what a command does on the system, and see the change in a pull request when it does something new.",
+    description:
+      "Records what a command does on the system into a lockfile you commit, so behaviour changes show up in review. It is not a security boundary.",
+    sample: {
+      command: "pin record echo hi",
+      output: [
+        "hi",
+        "reason: network not observed on macOS",
+        "reason: lock not written",
+        "pin record: incomplete (exit 0, lock pin.lock)",
+      ],
+    },
+  },
+  {
+    name: "digest",
+    stage: "Debug and run",
+    fits:
+      "Read a large log as levels, a time span and repeating errors.",
+    description:
+      "Turns JSON, logfmt or plain-text logs into readable facts: levels, time span and repeating errors with where they occur.",
+    sample: {
+      command: "digest app.log",
+      output: [
+        "ERROR  2 records, 1 group",
+        "  2  db timeout after <num>",
+        "     10:00:05.000 → 10:00:09.000  app.log:2 → 3",
+        "     e.g. db timeout after 30s",
+      ],
+    },
+  },
 ];
+
 
 const librarySpecs = [
   {
