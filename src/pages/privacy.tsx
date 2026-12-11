@@ -6,13 +6,13 @@ import type { Meta } from "../document.tsx";
 export const meta: Meta = {
   title: "Privacy and cookies - scoutbin",
   description:
-    "scoutbin.dev sets no cookies and uses no analytics. It stores two settings in your browser.",
+    "scoutbin.dev sets no cookies and uses no analytics. It stores three settings in your browser.",
   path: "/privacy",
 };
 
 export default function Privacy() {
   return (
-    <ProsePage title="Privacy and cookies" updated="2026-12-05">
+    <ProsePage title="Privacy and cookies" updated="2026-12-11">
       <h2>Cookies and tracking</h2>
       <p>
         This site sets no cookies. It has no analytics and no tracking. It makes
@@ -21,11 +21,15 @@ export default function Privacy() {
       </p>
 
       <h2>What the browser stores</h2>
-      <p>The site saves two settings in your browser's local storage:</p>
+      <p>The site saves three settings in your browser's local storage:</p>
       <ul>
         <li>
           <InlineCode>theme</InlineCode>: your theme choice, when
           you pick light or dark.
+        </li>
+        <li>
+          <InlineCode>install-tool</InlineCode>: the tool you last
+          picked in the install instructions.
         </li>
         <li>
           <InlineCode>install-channel</InlineCode>: the install
