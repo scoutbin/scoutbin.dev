@@ -1,10 +1,8 @@
 ---
 version: alpha
 name: scoutbin
-description: Monochrome, editorial and technical. Ink on paper, small fixed radii, real output, nothing that moves without a reason.
+description: Monochrome, editorial and technical. Small fixed radii, real output, nothing that moves without a reason.
 colors:
-  ink: "#111214"
-  paper: "#F5F4F0"
   light:
     bg: "#F5F4F0"
     surface: "#ECEBE6"
@@ -13,8 +11,6 @@ colors:
     border-strong: "#838488"
     text: "#111214"
     text-muted: "#55565A"
-    add: "#2E6B45"
-    del: "#9A3A32"
   dark:
     bg: "#111214"
     surface: "#1A1B1E"
@@ -23,8 +19,6 @@ colors:
     border-strong: "#6E6F73"
     text: "#F5F4F0"
     text-muted: "#A1A19C"
-    add: "#7FB894"
-    del: "#E0897F"
 typography:
   display:
     fontFamily: Gloock
@@ -92,8 +86,6 @@ spacing:
   "32": 8rem
   measure: 42rem
   container: 72rem
-  sidebar: 15rem
-  toc: 12rem
   header: 3.5rem
 motion:
   press:
@@ -102,12 +94,6 @@ motion:
   state-change:
     duration: 150ms
     timingFunction: cubic-bezier(0.23, 1, 0.32, 1)
-  surface-enter:
-    duration: 200ms
-    timingFunction: cubic-bezier(0.23, 1, 0.32, 1)
-  surface-exit:
-    duration: 150ms
-    timingFunction: ease-in
 components:
   button-primary:
     backgroundColor: "{colors.light.text}"
@@ -167,7 +153,7 @@ scoutbin makes command-line tools that turn code, logs and system behaviour into
 
 Principles:
 
-- **Ink on paper.** Two poles, `ink` and `paper`, with a few neutral steps between them. No accent colour.
+- **Neutral only.** Two poles, dark and light, with a few neutral steps between them. No accent colour.
 - **Facts over decoration.** Show real commands and real output. Every element must carry information or structure.
 - **One round form.** The split-circle mark is the only circle on the site. Everything else uses the small fixed radii of the `rounded` scale. Nothing is pill-shaped or circular.
 - **Still by default.** Motion only confirms an action the reader took.
@@ -177,13 +163,13 @@ Audience: developers reading on a laptop or phone, often in a dark editor theme.
 
 ### Theming
 
-Every colour role exists in both `light` and `dark` with the same name. Components reference roles, not modes. The `light` values in component tokens are placeholders; at runtime each role resolves to the active mode. Map tokens to Tailwind theme variables, which generate the utilities: `colors.light.text-muted` and `colors.dark.text-muted` both become `--color-text-muted`, declared once as `light-dark(...)` so the active `color-scheme` picks the value. `spacing.N` is N x `--spacing` (`0.25rem`), so `p-4` is `1rem`. Named spacing becomes `--spacing-header`, `--spacing-sidebar` and `--spacing-toc`, the measure and site width become `--container-measure` and `--container-site`, and `rounded.md` becomes `--radius-md`.
+Every colour role exists in both `light` and `dark` with the same name. Components reference roles, not modes. The `light` values in component tokens are placeholders; at runtime each role resolves to the active mode. Map tokens to Tailwind theme variables, which generate the utilities: `colors.light.text-muted` and `colors.dark.text-muted` both become `--color-text-muted`, declared once as `light-dark(...)` so the active `color-scheme` picks the value. `spacing.N` is N x `--spacing` (`0.25rem`), so `p-4` is `1rem`. Named spacing becomes `--spacing-header`, the measure and site width become `--container-measure` and `--container-site`, and `rounded.md` becomes `--radius-md`.
 
 The theme follows `prefers-color-scheme`. A toggle in the header (system, light, dark) can override it, stored in `localStorage` and applied by an inline script in `<head>` before first paint. Theme changes never animate.
 
 ## Colors
 
-Neutral scale only. `ink` (`#111214`) and `paper` (`#F5F4F0`) come from the logo and are never replaced by `#000` or `#fff`.
+Neutral scale only. The two poles (`#111214` and `#F5F4F0`) come from the logo and are never replaced by `#000` or `#fff`.
 
 | Role | Use | Contrast (light / dark) |
 | --- | --- | --- |
@@ -194,13 +180,11 @@ Neutral scale only. `ink` (`#111214`) and `paper` (`#F5F4F0`) come from the logo
 | `border-strong` | Control outlines, table header rule | 3.39 / 3.73 on `bg`, 3.13 / 3.43 on `surface` |
 | `text` | Body text, headings, links, primary button fill | 17.0 / 17.0 on `bg`, 15.7 / 15.7 on `surface` |
 | `text-muted` | Secondary text, terminal output, comments, inactive nav | 6.66 / 7.22 on `bg`, 6.14 / 6.64 on `surface` |
-| `add` / `del` | Diff lines and exit status inside code samples only | at least 5.3 on `surface` |
 
 Rules:
 
 - Two text levels only: `text` and `text-muted`. There is no third, lighter grey. Disabled controls use `text-muted` with `cursor: not-allowed`.
 - `border-strong` meets 3:1 on `bg` and `surface` but not on `surface-hover` (2.91 in light). A control that fills with `surface-hover` must switch its border to `text`.
-- `add` and `del` never appear outside code and terminal samples. They always sit next to a `+`, `-` or exit code, so colour is never the only signal.
 - Focus ring: 2px solid `text` with a 2px offset. The offset leaves a `bg` gap so the ring reads on any surface.
 - Selection: `text` background with `bg` text, a plain inversion.
 
@@ -244,14 +228,14 @@ Token sizes are the maximums; the two serif sizes scale fluidly with the `clamp(
 Spacing follows a 0.25rem (4px) base. Token `n` equals `n × 0.25rem`: `spacing.4` is 1rem, `spacing.24` is 6rem. Use only the listed steps. Spacing is in rem so it grows with the reader's font size.
 
 - Landing page: a single column inside `spacing.container` (72rem). Gutters are `spacing.6`, `spacing.4` below 640px. Sections are `spacing.24` to `spacing.32` apart.
-- Docs pages: sidebar (`spacing.sidebar`), content (`minmax(0, 42rem)`), and an on-page table of contents (`spacing.toc`) shown only at 1280px and wider. Below 960px the sidebar collapses. Blocks inside docs are `spacing.6` to `spacing.8` apart.
+- Docs pages: sidebar (15rem), content (`minmax(0, 42rem)`), and an on-page table of contents (12rem) shown only at 1280px and wider. Below 960px the sidebar collapses. Blocks inside docs are `spacing.6` to `spacing.8` apart.
 - Breakpoints: 640px, 768px, 960px, 1280px.
 - The mark divides a circle into a narrow left part and a wide right part, close to 1:2. Use that proportion where two columns of free width sit side by side: a label column to content, tool name to description. The docs sidebar keeps its fixed width.
 - Code blocks and tables stay in the content column and scroll horizontally instead of wrapping.
 
 ## Elevation & Depth
 
-The site is flat. Depth comes from 1px `border` hairlines and the step from `bg` to `surface`. No `box-shadow`, no blur, no `backdrop-filter`. The only overlay is an optional search `<dialog>` with a `border-strong` frame over a backdrop of `ink` at 50%.
+The site is flat. Depth comes from 1px `border` hairlines and the step from `bg` to `surface`. No `box-shadow`, no blur, no `backdrop-filter`. The only overlay is an optional search `<dialog>` with a `border-strong` frame.
 
 ## Shapes
 
@@ -275,8 +259,6 @@ Motion confirms an action. It never decorates.
 | Hover on links, nav, buttons | - | Instant, no transition |
 | Button press | `motion.press` | `scale(0.97)` |
 | Copy confirmation | `motion.state-change` | Opacity crossfade of the label |
-| Dialog open | `motion.surface-enter` | Opacity and `scale(0.98)` to `1` |
-| Dialog close | `motion.surface-exit` | Opacity |
 | Theme change | - | Instant |
 
 - Animate only `transform` and `opacity`. Never use `transition: all`.
@@ -309,7 +291,7 @@ Only the components listed here exist. Build a new one only from existing tokens
 
 **Buttons.** Two variants. Primary: `text` fill and `bg` label; on hover the fill becomes `text-muted`. Secondary: transparent with a 1px `border-strong` outline; on hover it fills with `surface-hover` and the border switches to `text`. Both use `typography.label`, are 2.5rem tall and have a touch target of at least 44px. At most one primary button per view. Icon-only buttons need an `aria-label`.
 
-**Code block.** `surface` background, 1px `border`, `typography.code`, `overflow-x: auto`, `tab-size: 4`. An optional filename bar sits above it in `small`, `text-muted`. Highlighting uses two tones: code in `text`, comments in `text-muted` italic, punctuation in `text-muted`. Diff lines use `add` and `del` with their glyphs.
+**Code block.** `surface` background, 1px `border`, `typography.code`, `overflow-x: auto`, `tab-size: 4`. An optional filename bar sits above it in `small`, `text-muted`. Highlighting uses two tones: code in `text`, comments in `text-muted` italic, punctuation in `text-muted`.
 
 **Inline code.** Mono at 0.875em on `surface`, no border. Inside a link it keeps the link underline.
 
@@ -348,7 +330,7 @@ Only the components listed here exist. Build a new one only from existing tokens
 
 Do:
 
-- Use `ink` and `paper` and the neutral roles between them.
+- Use the two poles and the neutral roles between them.
 - Show real commands and real captured output.
 - Keep prose links underlined and the focus ring visible.
 - Check every new colour pair against the contrast table before using it.

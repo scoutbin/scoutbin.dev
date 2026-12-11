@@ -6,13 +6,11 @@
 @font-face {
   font-family: "Gloock";
   src: url("../fonts/gloock-400.woff2") format("woff2");
-  font-weight: 400;
   font-display: swap;
 }
 @font-face {
   font-family: "IBM Plex Sans";
   src: url("../fonts/ibm-plex-sans-400.woff2") format("woff2");
-  font-weight: 400;
   font-display: swap;
 }
 @font-face {
@@ -24,8 +22,6 @@
 @font-face {
   font-family: "IBM Plex Mono";
   src: url("../fonts/ibm-plex-mono-400.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
   font-display: swap;
 }
 @font-face {
@@ -63,8 +59,6 @@
   --breakpoint-*: initial;
   --container-*: initial;
 
-  --color-ink: #111214;
-  --color-paper: #f5f4f0;
   --color-bg: light-dark(#f5f4f0, #111214);
   --color-surface: light-dark(#ecebe6, #1a1b1e);
   --color-surface-hover: light-dark(#e4e3de, #222327);
@@ -72,17 +66,12 @@
   --color-border-strong: light-dark(#838488, #6e6f73);
   --color-text: light-dark(#111214, #f5f4f0);
   --color-text-muted: light-dark(#55565a, #a1a19c);
-  --color-add: light-dark(#2e6b45, #7fb894);
-  --color-del: light-dark(#9a3a32, #e0897f);
 
   --radius-sm: 2px;
   --radius-md: 3px;
   --radius-lg: 4px;
 
-  --spacing: 0.25rem;
   --spacing-header: 3.5rem;
-  --spacing-sidebar: 15rem;
-  --spacing-toc: 12rem;
   --container-measure: 42rem;
   --container-site: 72rem;
 
@@ -116,10 +105,7 @@
 
   --duration-press: 100ms;
   --duration-state-change: 150ms;
-  --duration-surface-enter: 200ms;
-  --duration-surface-exit: 150ms;
   --ease-standard: cubic-bezier(0.23, 1, 0.32, 1);
-  --ease-exit: ease-in;
 }
 
 @custom-variant hover {

@@ -101,8 +101,6 @@ export function Document({ meta, assets, children }: DocumentProps) {
         <meta property="og:description" content={meta.description} />
         <meta property="og:url" content={url} />
         <meta name="twitter:card" content="summary" />
-        <meta name="twitter:title" content={meta.title} />
-        <meta name="twitter:description" content={meta.description} />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         {assets.fonts.map((href) => (
           <link
