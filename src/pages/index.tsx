@@ -123,7 +123,7 @@ export default function Index() {
               <dd className="grid justify-items-start gap-1">
                 <a
                   href={`#tool-${tool.name}`}
-                  className="inline-flex min-h-6 items-center font-mono"
+                  className="inline-flex min-h-11 items-center font-mono"
                 >
                   {tool.name}
                 </a>

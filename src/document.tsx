@@ -125,7 +125,7 @@ export function Document({ meta, assets, children }: DocumentProps) {
       </head>
       <body className="flex min-h-dvh flex-col wrap-break-word">
         <a
-          className="absolute top-2 left-4 z-10 -translate-y-[200%] rounded-sm bg-text px-4 py-2 text-bg focus:translate-y-0"
+          className="absolute top-2 left-4 z-20 -translate-y-[200%] rounded-sm bg-text px-4 py-2 text-bg focus:translate-y-0"
           href="#main"
         >
           Skip to content

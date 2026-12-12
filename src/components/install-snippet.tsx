@@ -29,7 +29,7 @@ const channels: Channel[] = [
 ];
 
 const tab =
-  "inline-flex min-h-11 cursor-pointer items-center rounded-sm px-3 text-small text-text-muted first:ps-0 before:mr-2 before:h-[1em] before:w-0.5 before:bg-transparent hover:bg-surface-hover hover:text-text aria-selected:font-semibold aria-selected:text-text aria-selected:before:bg-text";
+  "inline-flex min-h-11 cursor-pointer items-center rounded-sm px-3 text-small text-text-muted first:ps-0 before:mr-2 before:h-[1em] before:w-0.5 before:bg-transparent hover:bg-surface-hover hover:text-text aria-selected:text-text aria-selected:before:bg-text";
 const copyLabel =
   "col-start-1 row-start-1 transition-opacity duration-state-change ease-standard";
 
