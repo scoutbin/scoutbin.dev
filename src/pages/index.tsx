@@ -66,7 +66,7 @@ export default function Index() {
             <li
               key={tool.name}
               id={`tool-${tool.name}`}
-              className="relative flex min-w-0 flex-col gap-3 rounded-lg border border-border bg-bg p-4 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 hover:bg-surface-hover sm:p-6"
+              className="relative flex min-w-0 flex-col gap-3 rounded-lg border border-border bg-bg p-4 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 hover:not-has-[figure:hover]:bg-surface-hover sm:p-6"
             >
               <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                 <h3 className="font-mono text-h3">
