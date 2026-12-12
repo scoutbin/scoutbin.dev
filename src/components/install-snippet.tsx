@@ -107,21 +107,24 @@ export function InstallSnippet({ tools }: { tools: Tool[] }) {
                     data-copy
                     aria-label={`Copy ${t.name} ${c.title} command`}
                   >
-                    <span className={`${copyLabel} group-data-[copied]:opacity-0`}>
+                    <span
+                      className={`${copyLabel} group-data-copied:opacity-0 group-data-copy-failed:opacity-0`}
+                    >
                       Copy
                     </span>
                     <span
-                      className={`${copyLabel} opacity-0 group-data-[copied]:opacity-100`}
+                      className={`${copyLabel} opacity-0 group-data-copied:opacity-100`}
                       aria-hidden="true"
                     >
                       Copied
                     </span>
+                    <span
+                      className={`${copyLabel} opacity-0 group-data-copy-failed:opacity-100`}
+                      aria-hidden="true"
+                    >
+                      Selected
+                    </span>
                   </button>
-                  <span
-                    className="sr-only"
-                    aria-live="polite"
-                    data-copy-status
-                  />
                 </div>
               ) : (
                 <p className="text-text-muted">not on {c.title}</p>
@@ -147,6 +150,7 @@ export function InstallSnippet({ tools }: { tools: Tool[] }) {
           );
         }),
       )}
+      <p className="sr-only" aria-live="polite" data-copy-status />
     </div>
   );
 }

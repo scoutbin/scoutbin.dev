@@ -6,15 +6,17 @@ export function initCopy() {
       "[data-copy]",
     );
     if (!button) return;
-    const row = button.parentElement!;
-    const code = row.querySelector("code")!;
-    const status = row.querySelector("[data-copy-status]")!;
+    const code = button.parentElement!.querySelector("code")!;
+    const status = document.querySelector("[data-copy-status]")!;
     clearTimeout(timers.get(button));
     delete button.dataset.copied;
+    delete button.dataset.copyFailed;
+    status.textContent = "";
     try {
       await navigator.clipboard.writeText(code.textContent ?? "");
     } catch {
       getSelection()?.selectAllChildren(code);
+      button.dataset.copyFailed = "";
       status.textContent = "Copy failed, command selected";
       return;
     }
