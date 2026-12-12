@@ -24,16 +24,16 @@ export default function Privacy() {
       <p>The site saves three settings in your browser's local storage:</p>
       <ul>
         <li>
-          <InlineCode>theme</InlineCode>: your theme choice, when
-          you pick light or dark.
+          <InlineCode>theme</InlineCode>: your theme choice, when you pick light
+          or dark.
         </li>
         <li>
-          <InlineCode>install-tool</InlineCode>: the tool you last
-          picked in the install instructions.
+          <InlineCode>install-tool</InlineCode>: the tool you last picked in the
+          install instructions.
         </li>
         <li>
-          <InlineCode>install-channel</InlineCode>: the install
-          channel you last picked.
+          <InlineCode>install-channel</InlineCode>: the install channel you last
+          picked.
         </li>
       </ul>
       <p>

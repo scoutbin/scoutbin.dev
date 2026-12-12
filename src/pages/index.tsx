@@ -40,16 +40,11 @@ function Section({
 export default function Index() {
   return (
     <>
-      <section
-        className={`${container} pt-16 lg:pt-24`}
-        aria-labelledby="hero"
-      >
+      <section className={`${container} pt-16 lg:pt-24`} aria-labelledby="hero">
         <h1 id="hero" className="max-w-[18ch] font-display text-display">
           Code, logs and system behaviour, as plain facts.
         </h1>
-        <p className="mt-6 max-w-measure text-text-muted">
-          {summary}
-        </p>
+        <p className="mt-6 max-w-measure text-text-muted">{summary}</p>
         <Actions>
           <Button variant="primary" href="#install">
             Install

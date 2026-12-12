@@ -11,8 +11,7 @@ const variants: Record<Variant, string> = {
     "border-border-strong bg-transparent text-text hover:border-text hover:bg-surface-hover",
 };
 
-export const buttonClass = (variant: Variant) =>
-  `${base} ${variants[variant]}`;
+export const buttonClass = (variant: Variant) => `${base} ${variants[variant]}`;
 
 export function Actions({ children }: { children: ReactNode }) {
   return <div className="mt-8 flex flex-wrap gap-3">{children}</div>;

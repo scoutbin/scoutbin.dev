@@ -44,8 +44,7 @@ const toolSpecs = [
   {
     name: "explore",
     stage: "Develop",
-    fits:
-      "Find symbols, references and outlines before you change code.",
+    fits: "Find symbols, references and outlines before you change code.",
     description:
       "Maps a codebase and finds symbols, references and outlines, so a person or an agent reads less to find more.",
     sample: {
@@ -60,8 +59,7 @@ const toolSpecs = [
   {
     name: "review",
     stage: "Review",
-    fits:
-      "See what a change touches and what to look at first.",
+    fits: "See what a change touches and what to look at first.",
     description:
       "Turns a git change into deterministic facts: what changed and what to look at first. It has no model, no scores and no pass or fail.",
     sample: {
@@ -78,8 +76,7 @@ const toolSpecs = [
   {
     name: "pin",
     stage: "Install and CI",
-    fits:
-      "Record what a command does on the system, and see the change in a pull request when it does something new.",
+    fits: "Record what a command does on the system, and see the change in a pull request when it does something new.",
     description:
       "Records what a command does on the system into a lockfile you commit, so behaviour changes show up in review. It is not a security boundary.",
     sample: {
@@ -95,8 +92,7 @@ const toolSpecs = [
   {
     name: "digest",
     stage: "Debug and run",
-    fits:
-      "Read a large log as levels, a time span and repeating errors.",
+    fits: "Read a large log as levels, a time span and repeating errors.",
     description:
       "Turns JSON, logfmt or plain-text logs into readable facts: levels, time span and repeating errors with where they occur.",
     sample: {
@@ -110,7 +106,6 @@ const toolSpecs = [
     },
   },
 ];
-
 
 const librarySpecs = [
   {
