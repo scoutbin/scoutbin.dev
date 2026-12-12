@@ -38,8 +38,13 @@ export function Header() {
               </ExternalLink>
             </li>
             <li>
-              <button type="button" className={navLink} data-theme-toggle>
-                Theme:&nbsp;
+              <button
+                type="button"
+                className={navLink}
+                data-theme-toggle
+                hidden
+              >
+                <span className="max-sm:sr-only">Theme:&nbsp;</span>
                 <span className="hidden in-[:root:not([data-theme])]:inline">
                   System
                 </span>
@@ -51,6 +56,7 @@ export function Header() {
             </li>
           </ul>
         </nav>
+        <p className="sr-only" aria-live="polite" data-theme-status />
       </div>
     </header>
   );

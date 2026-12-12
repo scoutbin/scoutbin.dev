@@ -39,13 +39,17 @@ function syncThemeColor(mode: Mode) {
 export function initTheme() {
   let mode = stored();
   syncThemeColor(mode);
+  const status = document.querySelector("[data-theme-status]");
   for (const button of document.querySelectorAll<HTMLElement>(
     "[data-theme-toggle]",
   )) {
+    button.hidden = false;
     button.addEventListener("click", () => {
       mode = modes[(modes.indexOf(mode) + 1) % modes.length];
       apply(mode);
       syncThemeColor(mode);
+      if (status)
+        status.textContent = `Theme: ${mode[0].toUpperCase()}${mode.slice(1)}`;
     });
   }
 }
