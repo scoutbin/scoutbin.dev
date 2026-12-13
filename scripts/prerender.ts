@@ -89,7 +89,7 @@ try {
     .join("\n");
   await writeFile(
     join(dist, "llms.txt"),
-    `${header}Install commands for every tool are in the Install section of ${SITE}/#install.\n\n## Tools\n\n${toolLinks}\n\n## Optional\n\n- [Privacy](${SITE}/privacy)\n- [Terms](${SITE}/terms)\n- [scoutbin on GitHub](${org})\n- [Sitemap](${SITE}/sitemap.xml)\n`,
+    `${header}Install commands for every tool are in the Install section of ${SITE}/#install. Every tool page and README in one file: ${SITE}/llms-full.txt.\n\n## Tools\n\n${toolLinks}\n\n## Optional\n\n- [Privacy](${SITE}/privacy)\n- [Terms](${SITE}/terms)\n- [scoutbin on GitHub](${org})\n- [Sitemap](${SITE}/sitemap.xml)\n`,
   );
   const pages = await Promise.all(
     tools.map(async (tool) => {
