@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 import { Footer } from "./components/footer.tsx";
 import { Header } from "./components/header.tsx";
-import { SITE, org } from "./data/site.ts";
-import { tools } from "./data/tools.ts";
+import { SITE } from "./data/site.ts";
+import { siteGraph } from "./data/structured-data.ts";
 import themeInit from "./client/theme-init.js?raw";
 
 export type Meta = {
@@ -10,54 +10,15 @@ export type Meta = {
   description: string;
   path: string;
   noindex?: boolean;
+  markdown?: string;
+  graph?: object[];
 };
 export type Assets = { js: string[]; css: string[]; fonts: string[] };
 
-const orgId = `${SITE}/#org`;
-const siteGraph = [
-  {
-    "@type": "Organization",
-    "@id": orgId,
-    name: "scoutbin",
-    url: SITE,
-    logo: `${SITE}/favicon.svg`,
-    sameAs: [org],
-  },
-  {
-    "@type": "WebSite",
-    "@id": `${SITE}/#website`,
-    name: "scoutbin",
-    url: SITE,
-    publisher: { "@id": orgId },
-  },
-];
-
-const toolList = {
-  "@type": "ItemList",
-  itemListElement: tools.map((tool, index) => ({
-    "@type": "ListItem",
-    position: index + 1,
-    item: {
-      "@type": "SoftwareApplication",
-      name: tool.name,
-      description: tool.description,
-      applicationCategory: "DeveloperApplication",
-      operatingSystem: "macOS, Linux, Windows",
-      ...(tool.version && { softwareVersion: tool.version }),
-      url: tool.repo,
-      codeRepository: tool.repo,
-      downloadUrl: `${tool.repo}/releases`,
-      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-      isAccessibleForFree: true,
-      publisher: { "@id": orgId },
-    },
-  })),
-};
-
-const jsonLd = (path: string) =>
+const jsonLd = (graph: object[] = []) =>
   JSON.stringify({
     "@context": "https://schema.org",
-    "@graph": path === "/" ? [...siteGraph, toolList] : siteGraph,
+    "@graph": [...siteGraph, ...graph],
   }).replaceAll("<", "\\u003c");
 
 const themeColors = { light: "#F5F4F0", dark: "#111214" };
@@ -93,6 +54,9 @@ export function Document({ meta, assets, children }: DocumentProps) {
         ) : (
           <link rel="canonical" href={url} />
         )}
+        {meta.markdown && (
+          <link rel="alternate" type="text/markdown" href={meta.markdown} />
+        )}
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <meta property="og:type" content="website" />
         <meta property="og:locale" content="en_GB" />
@@ -120,7 +84,7 @@ export function Document({ meta, assets, children }: DocumentProps) {
         ))}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: jsonLd(meta.path) }}
+          dangerouslySetInnerHTML={{ __html: jsonLd(meta.graph) }}
         />
       </head>
       <body className="flex min-h-dvh flex-col wrap-break-word">

@@ -2,7 +2,6 @@ import { container } from "./container.ts";
 import { Logo } from "./logo.tsx";
 import { ExternalLink } from "./external-link.tsx";
 import { org } from "../data/site.ts";
-import { tools } from "../data/tools.ts";
 
 const year = new Date().getFullYear();
 
@@ -17,13 +16,6 @@ export function Footer() {
           <p>© {year} scoutbin</p>
         </div>
         <ul className="flex flex-wrap items-center gap-x-6 gap-y-2 [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center">
-          {tools.map((t) => (
-            <li key={t.name}>
-              <ExternalLink href={t.repo}>
-                <span className="font-mono">{t.name}</span>
-              </ExternalLink>
-            </li>
-          ))}
           <li>
             <ExternalLink href={org}>scoutbin on GitHub</ExternalLink>
           </li>

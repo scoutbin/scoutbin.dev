@@ -1,6 +1,5 @@
 import { Actions, Button } from "../components/button.tsx";
 import { container } from "../components/container.ts";
-import { ExternalLink } from "../components/external-link.tsx";
 import { list, row } from "../components/list.ts";
 import type { Meta } from "../document.tsx";
 import { tools } from "../data/tools.ts";
@@ -32,12 +31,12 @@ export default function NotFound() {
         <ul className={list}>
           {tools.map((tool) => (
             <li key={tool.name} className={`${row} sm:grid-cols-[1fr_2fr]`}>
-              <ExternalLink
-                href={tool.repo}
+              <a
+                href={`/${tool.name}`}
                 className="inline-flex min-h-11 items-center justify-self-start font-mono"
               >
                 {tool.name}
-              </ExternalLink>
+              </a>
               <span className="text-text-muted">{tool.fits}</span>
             </li>
           ))}

@@ -94,6 +94,9 @@ motion:
   state-change:
     duration: 150ms
     timingFunction: cubic-bezier(0.23, 1, 0.32, 1)
+  morph:
+    duration: 350ms
+    timingFunction: cubic-bezier(0.77, 0, 0.175, 1)
 components:
   button-primary:
     backgroundColor: "{colors.light.text}"
@@ -171,15 +174,15 @@ The theme follows `prefers-color-scheme`. A toggle in the header (system, light,
 
 Neutral scale only. The two poles (`#111214` and `#F5F4F0`) come from the logo and are never replaced by `#000` or `#fff`.
 
-| Role | Use | Contrast (light / dark) |
-| --- | --- | --- |
-| `bg` | Page background | - |
-| `surface` | Code, inline code, callouts | - |
-| `surface-hover` | Hover fill on interactive surfaces | - |
-| `border` | Hairlines that separate areas. Decorative only | 1.26 / 1.33 on `bg` |
-| `border-strong` | Control outlines, table header rule | 3.39 / 3.73 on `bg`, 3.13 / 3.43 on `surface` |
-| `text` | Body text, headings, links, primary button fill | 17.0 / 17.0 on `bg`, 15.7 / 15.7 on `surface` |
-| `text-muted` | Secondary text, terminal output, comments, inactive nav | 6.66 / 7.22 on `bg`, 6.14 / 6.64 on `surface` |
+| Role            | Use                                                     | Contrast (light / dark)                       |
+| --------------- | ------------------------------------------------------- | --------------------------------------------- |
+| `bg`            | Page background                                         | -                                             |
+| `surface`       | Code, inline code, callouts                             | -                                             |
+| `surface-hover` | Hover fill on interactive surfaces                      | -                                             |
+| `border`        | Hairlines that separate areas. Decorative only          | 1.26 / 1.33 on `bg`                           |
+| `border-strong` | Control outlines, table header rule                     | 3.39 / 3.73 on `bg`, 3.13 / 3.43 on `surface` |
+| `text`          | Body text, headings, links, primary button fill         | 17.0 / 17.0 on `bg`, 15.7 / 15.7 on `surface` |
+| `text-muted`    | Secondary text, terminal output, comments, inactive nav | 6.66 / 7.22 on `bg`, 6.14 / 6.64 on `surface` |
 
 Rules:
 
@@ -192,11 +195,11 @@ Rules:
 
 Three families, each with a single job.
 
-| Family | Role | Weights |
-| --- | --- | --- |
-| Gloock | Display and the page `h1` only | 400 |
-| IBM Plex Sans | Body, UI, `h2`, `h3` | 400, 600 |
-| IBM Plex Mono | Code, commands, tool names | 400, 400 italic |
+| Family        | Role                           | Weights         |
+| ------------- | ------------------------------ | --------------- |
+| Gloock        | Display and the page `h1` only | 400             |
+| IBM Plex Sans | Body, UI, `h2`, `h3`           | 400, 600        |
+| IBM Plex Mono | Code, commands, tool names     | 400, 400 italic |
 
 All three are under the SIL Open Font License. Self-host them as subsetted Latin `woff2` with `font-display: swap`. Preload only Plex Sans 400 and Gloock. Keep the total under about 120 KB. Give the fallback stacks (`Georgia`, `system-ui`, `ui-monospace`) `size-adjust` and `ascent-override` so text does not jump when fonts load.
 
@@ -206,15 +209,15 @@ The serif is for `display` and one `h1` per page, nowhere else. Never below 2rem
 
 Scale (ratio 1.25):
 
-| Token | Size | Use |
-| --- | --- | --- |
-| `display` | `clamp(2.5rem, 1.5rem + 4vw, 3.815rem)` | Landing hero |
-| `h1` | `clamp(2rem, 1.6rem + 1.6vw, 2.441rem)` | Docs page title |
-| `h2` | 1.563rem | Sections |
-| `h3` | 1.25rem | Subsections |
-| `body` | 1rem | Prose |
-| `small`, `label` | 0.8125rem | Meta, table headers, footer, buttons (`label`) |
-| `code` | 0.875rem, inline 0.875em | All code |
+| Token            | Size                                    | Use                                            |
+| ---------------- | --------------------------------------- | ---------------------------------------------- |
+| `display`        | `clamp(2.5rem, 1.5rem + 4vw, 3.815rem)` | Landing hero                                   |
+| `h1`             | `clamp(2rem, 1.6rem + 1.6vw, 2.441rem)` | Docs page title                                |
+| `h2`             | 1.563rem                                | Sections                                       |
+| `h3`             | 1.25rem                                 | Subsections                                    |
+| `body`           | 1rem                                    | Prose                                          |
+| `small`, `label` | 0.8125rem                               | Meta, table headers, footer, buttons (`label`) |
+| `code`           | 0.875rem, inline 0.875em                | All code                                       |
 
 Token sizes are the maximums; the two serif sizes scale fluidly with the `clamp()` values above.
 
@@ -254,16 +257,18 @@ The site is flat. Depth comes from 1px `border` hairlines and the step from `bg`
 
 Motion confirms an action. It never decorates.
 
-| Interaction | Token | Effect |
-| --- | --- | --- |
-| Hover on links, nav, buttons | - | Instant, no transition |
-| Button press | `motion.press` | `scale(0.97)` |
-| Copy confirmation | `motion.state-change` | Opacity crossfade of the label |
-| Theme change | - | Instant |
+| Interaction                  | Token                 | Effect                         |
+| ---------------------------- | --------------------- | ------------------------------ |
+| Hover on links, nav, buttons | -                     | Instant, no transition         |
+| Button press                 | `motion.press`        | `scale(0.97)`                  |
+| Copy confirmation            | `motion.state-change` | Opacity crossfade of the label |
+| Tool card to tool page       | `motion.morph`        | Card becomes the page intro, the mono name becomes the serif `h1`; reverses on back |
+| Theme change                 | -                     | Instant                        |
 
 - Animate only `transform` and `opacity`. Never use `transition: all`.
 - Under `prefers-reduced-motion: reduce`, drop every scale and translate and keep the opacity fades.
 - Put hover styles behind `@media (hover: hover) and (pointer: fine)`.
+- The card to page morph is a cross-document view transition (`@view-transition`), with no script. Browsers without support navigate normally. Transition names are set only under `motion-safe`, so reduced motion keeps the default crossfade. Names are literal classes, because the CSP blocks inline styles.
 - Never animate the logo, page load, scroll position (reveals, parallax), numbers or terminal text (no typing effects).
 
 ## Voice & Content Strategy
@@ -299,7 +304,9 @@ Only the components listed here exist. Build a new one only from existing tokens
 
 **Install snippet.** Shows one command at a time. Two small tablists sit under the section heading: the tool (mono names) and the channel (Homebrew, Script, PowerShell, npm, Chocolatey). Below them is a single row with the copyable one-line command and a copy button. A tool that lacks the selected channel shows "not on <channel>" in `text-muted`. On the Script and PowerShell channels a "Read the script first" link to the script source sits under the row, so it can be read before it is piped into a shell. A `small` line under that links to the selected tool's GitHub Releases. Every tool and channel combination is prerendered as a hidden panel; the default is the first tool and Homebrew, so it works without JavaScript. Both tablists use `role="tablist"` with roving tabindex and arrow-key navigation, and each choice is remembered in `localStorage` (`install-tool`, `install-channel`). The first tab has no inline-start padding, so it aligns with the content edge. The copy button sits at the right with a visible label: "Copy", then "Copied" for 2 seconds. It copies the command only. If the Clipboard API fails, the command text is selected, the label shows "Selected" and "Copy failed, command selected" is announced. Announcements go through one polite live region shared by all panels, because live regions inside hidden panels are announced unreliably.
 
-**Tool list.** One block per tool in a grid of up to two columns, one column below 768px. Each block (`tool-card`) has a 1px `border` and holds the tool name in mono 400 at `h3` size, a one-line factual description and two or three lines of real output. The tool name is the only link; it covers the whole block with a stretched `::after`. The terminal output sits above the link so it stays selectable and scrollable. On hover the block fills with `surface-hover`, except while the pointer is over the terminal, which does not click through. On keyboard focus the focus ring is drawn around the whole block with `:has(a:focus-visible)`. `spine` and `syntax` appear separately as libraries, in a plain list that shares its row styles with the definition list.
+**Tool list.** One block per tool in a grid of up to two columns, one column below 768px. Each block (`tool-card`) has a 1px `border` and holds the tool name in mono 400 at `h3` size, a one-line factual description and two or three lines of real output. The tool name is the only link, to the tool page; it covers the whole block with a stretched `::after`. The terminal output sits above the link so it stays selectable and scrollable. On hover the block fills with `surface-hover`, except while the pointer is over the terminal, which does not click through. On keyboard focus the focus ring is drawn around the whole block with `:has(a:focus-visible)`. `spine` and `syntax` appear separately as libraries, in a plain list that shares its row styles with the definition list.
+
+**Tool page.** One per tool at `/<name>`, reached from its tool card. The intro block is `measure` wide and holds the same parts as the card: the tool name as the page `h1` in the serif, the version badge and stars, the description and the terminal sample. Below it a primary "Install" button to the install section and a secondary "<name> on GitHub" button. Then an `h2` "Where it fits" with the stage in 600 and its sentence, and an `h2` "Install" with the install snippet for that tool only; its tool tablist is hidden. The intro block and the name carry the view transition names that match the card.
 
 **Definition list.** Used on the home page to show where each tool fits in the development lifecycle. One row per stage, in order of position, with no numbers, arrows, connectors or icons. Each row has a `border` hairline below it, the list has a `border` hairline on top, and rows have `space-4` block padding with `space-6` between columns and `rounded.none`. From 640px the term and the description sit in two columns at 1:2; below 640px they stack. The term is body text at weight 600. The description holds the tool name (mono, an internal link to its tool block), one `text-muted` sentence and the tool's sample command as inline code. Rows share their styles with the library list.
 
@@ -311,9 +318,9 @@ Only the components listed here exist. Build a new one only from existing tokens
 
 **Version badge.** Mono `small` text such as `v0.4.1`, 1px `border`, `rounded.sm`. Shows the latest stable release only. A tool with no stable release shows `pre-release` as muted `small` text, without a border.
 
-**Error page.** Only 404 exists. A status line (`HTTP 404 Not Found`) in `small` mono, an `h1` in the page-title style, one sentence and a primary "Go to the home page" button. Below, an `h2` "Tools" with one row per tool in the library list style: the tool name (mono, external link to its repository) and its one-sentence fit in `text-muted`. The page is `noindex`.
+**Error page.** Only 404 exists. A status line (`HTTP 404 Not Found`) in `small` mono, an `h1` in the page-title style, one sentence and a primary "Go to the home page" button. Below, an `h2` "Tools" with one row per tool in the library list style: the tool name (mono, link to its tool page) and its one-sentence fit in `text-muted`. The page is `noindex`.
 
-**Footer.** `border` top hairline, `small` `text-muted`. Contains the mark at 20px or larger with `© <year> scoutbin` beside it (the build year), links to each tool, GitHub, privacy, terms and the licence. No tagline.
+**Footer.** `border` top hairline, `small` `text-muted`. Contains the mark at 20px or larger with `© <year> scoutbin` beside it (the build year), links to GitHub, privacy, terms and the licence. No tagline.
 
 **Favicon.** The mark alone. At 16px the gap blurs, so the favicon SVG widens the gap to at least 1.5px.
 

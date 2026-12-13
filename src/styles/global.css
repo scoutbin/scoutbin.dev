@@ -105,7 +105,30 @@
 
   --duration-press: 100ms;
   --duration-state-change: 150ms;
+  --duration-morph: 350ms;
   --ease-standard: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-morph: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+/* A tool card morphs into its page and back. Names are set only under
+   motion-safe, so reduced motion keeps the default crossfade. */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-group(.card),
+::view-transition-group(.title) {
+  animation-duration: var(--duration-morph);
+  animation-timing-function: var(--ease-morph);
+}
+
+/* Keep the snapshots at their own size so text is not stretched while the
+   card resizes into the page. */
+::view-transition-old(.card),
+::view-transition-new(.card) {
+  height: 100%;
+  object-fit: none;
+  object-position: left top;
 }
 
 @custom-variant hover {

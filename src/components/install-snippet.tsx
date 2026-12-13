@@ -44,6 +44,7 @@ export function InstallSnippet({ tools }: { tools: Tool[] }) {
         aria-label="Tool"
         data-field="tool"
         className="flex flex-wrap"
+        hidden={tools.length === 1}
       >
         {tools.map((t, i) => (
           <button

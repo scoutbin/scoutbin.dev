@@ -5,10 +5,12 @@ import { ExternalLink } from "../components/external-link.tsx";
 import { InlineCode } from "../components/inline-code.tsx";
 import { InstallSnippet } from "../components/install-snippet.tsx";
 import { list, row } from "../components/list.ts";
-import { CodeBlock } from "../components/code-block.tsx";
+import { morph } from "../components/morph.ts";
 import { Stars } from "../components/stars.tsx";
+import { ToolSample, ToolStatus } from "../components/tool-meta.tsx";
 import type { Meta } from "../document.tsx";
 import { org, summary } from "../data/site.ts";
+import { toolList } from "../data/structured-data.ts";
 import { libraries, tools } from "../data/tools.ts";
 
 export const meta: Meta = {
@@ -16,6 +18,7 @@ export const meta: Meta = {
   description:
     "scoutbin makes command-line tools that turn code, logs and system behaviour into plain facts.",
   path: "/",
+  graph: [toolList(tools)],
 };
 
 function Section({
@@ -61,50 +64,21 @@ export default function Index() {
             <li
               key={tool.name}
               id={`tool-${tool.name}`}
-              className="relative flex min-w-0 flex-col gap-3 rounded-lg border border-border bg-bg p-4 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 hover:not-has-[figure:hover]:bg-surface-hover sm:p-6"
+              className={`relative flex min-w-0 flex-col gap-3 rounded-lg border border-border bg-bg p-4 has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-2 hover:not-has-[figure:hover]:bg-surface-hover sm:p-6 ${morph(tool.name).card}`}
             >
               <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                 <h3 className="font-mono text-h3">
-                  <ExternalLink
-                    href={tool.repo}
-                    arrow={false}
+                  <a
+                    href={`/${tool.name}`}
                     className="no-underline outline-none after:absolute after:inset-0"
                   >
-                    {tool.name}
-                    <span className="sr-only"> on GitHub</span>
-                  </ExternalLink>
+                    <span className={morph(tool.name).title}>{tool.name}</span>
+                  </a>
                 </h3>
-                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-2">
-                  {tool.version ? (
-                    <span className="rounded-sm border border-border px-2 font-mono text-small tabular-nums">
-                      {tool.version}
-                    </span>
-                  ) : (
-                    <span className="text-small text-text-muted">
-                      pre-release
-                    </span>
-                  )}
-                  <Stars count={tool.stars} />
-                </div>
+                <ToolStatus tool={tool} />
               </div>
               <p className="text-text-muted">{tool.description}</p>
-              {tool.sample.output.length > 0 && (
-                <figure className="relative z-1 flex min-w-0 flex-1 flex-col [&>pre]:flex-1">
-                  <figcaption className="mb-1 text-small text-text-muted">
-                    Terminal
-                  </figcaption>
-                  <CodeBlock label={`${tool.name} sample`}>
-                    <span className="before:select-none before:content-['$_']">
-                      {tool.sample.command}
-                    </span>
-                    {tool.sample.output.map((line) => (
-                      <span key={line} className="text-text-muted">
-                        {"\n" + line}
-                      </span>
-                    ))}
-                  </CodeBlock>
-                </figure>
-              )}
+              <ToolSample tool={tool} />
             </li>
           ))}
         </ul>
