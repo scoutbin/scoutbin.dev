@@ -27,6 +27,13 @@ export const indexedPaths = routes
   .map((route) => route.meta.path);
 export { themeScript };
 
+export const markdownPages = pages
+  .filter((page) => page.meta.markdown)
+  .map(({ meta, default: Page }) => ({
+    meta,
+    html: renderToStaticMarkup(<Page />),
+  }));
+
 export function render(path: string, assets: Assets): string {
   const route = routes.find((r) => r.meta.path === path);
   if (!route) throw new Error(`no page for ${path}`);

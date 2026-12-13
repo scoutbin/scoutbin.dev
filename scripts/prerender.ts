@@ -3,8 +3,12 @@ import { appendFile, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { createServer } from "vite";
 import { SITE, org, summary } from "../src/data/site.ts";
+import { htmlToMarkdown } from "./html-to-markdown.ts";
 
+import type { Meta } from "../src/document.tsx";
 import type { Tool } from "../src/data/tools.ts";
+
+type MarkdownPage = { meta: Meta & { markdown: string }; html: string };
 
 const dist = "dist";
 
@@ -32,13 +36,19 @@ const server = await createServer({
 });
 
 try {
-  const { paths, indexedPaths, render, themeScript } =
+  const { paths, indexedPaths, markdownPages, render, themeScript } =
     await server.ssrLoadModule("/src/entry-server.tsx");
+  const canonicals: Record<string, string> = {};
 
   for (const path of paths as string[]) {
     const file = join(dist, path === "/" ? "index.html" : `${path}.html`);
     await mkdir(dirname(file), { recursive: true });
     await writeFile(file, render(path, assets));
+  }
+
+  for (const { meta, html } of markdownPages as MarkdownPage[]) {
+    await writeFile(join(dist, meta.markdown), htmlToMarkdown(html));
+    canonicals[meta.markdown] = meta.path;
   }
 
   const hash = createHash("sha256").update(themeScript).digest("base64");
@@ -89,7 +99,7 @@ try {
     .join("\n");
   await writeFile(
     join(dist, "llms.txt"),
-    `${header}Install commands for every tool are in the Install section of ${SITE}/#install. Every tool page and README in one file: ${SITE}/llms-full.txt.\n\n## Tools\n\n${toolLinks}\n\n## Optional\n\n- [Privacy](${SITE}/privacy)\n- [Terms](${SITE}/terms)\n- [scoutbin on GitHub](${org})\n- [Sitemap](${SITE}/sitemap.xml)\n`,
+    `${header}Install commands for every tool are in the Install section of ${SITE}/#install. Every tool page and README in one file: ${SITE}/llms-full.txt.\n\n## Tools\n\n${toolLinks}\n\n## Optional\n\n- [Privacy](${SITE}/privacy.md)\n- [Terms](${SITE}/terms.md)\n- [scoutbin on GitHub](${org})\n- [Sitemap](${SITE}/sitemap.xml)\n`,
   );
   const pages = await Promise.all(
     tools.map(async (tool) => {
@@ -110,6 +120,7 @@ try {
         .filter(Boolean)
         .join("\n");
       const body = `${tool.fits}\n\nInstall:\n\n\`\`\`sh\n${install}\n\`\`\`\n\nRepository: ${tool.repo}\n\n${readme}\n`;
+      canonicals[`/${tool.name}.md`] = `/${tool.name}`;
       await writeFile(
         join(dist, `${tool.name}.md`),
         `# ${tool.name}\n\n> ${tool.description}\n\n${body}`,
@@ -118,13 +129,15 @@ try {
     }),
   );
   await writeFile(join(dist, "llms-full.txt"), `${header}${pages.join("\n")}`);
-  const canonicals = tools
-    .map(
-      (tool) =>
-        `\n/${tool.name}.md\n  Link: <${SITE}/${tool.name}>; rel="canonical"\n`,
-    )
-    .join("");
-  await appendFile(headersFile, canonicals);
+  await appendFile(
+    headersFile,
+    Object.entries(canonicals)
+      .map(
+        ([file, path]) =>
+          `\n${file}\n  Link: <${SITE}${path}>; rel="canonical"\n`,
+      )
+      .join(""),
+  );
   await rm(join(dist, ".vite"), { recursive: true });
 } finally {
   await server.close();

@@ -6,6 +6,7 @@ export const meta: Meta = {
   title: "Terms of use - scoutbin",
   description: "Terms for scoutbin.dev and the open source tools it describes.",
   path: "/terms",
+  markdown: "/terms.md",
 };
 
 export default function Terms() {

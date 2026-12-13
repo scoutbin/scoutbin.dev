@@ -8,6 +8,7 @@ export const meta: Meta = {
   description:
     "scoutbin.dev sets no cookies and uses no analytics. It stores three settings in your browser.",
   path: "/privacy",
+  markdown: "/privacy.md",
 };
 
 export default function Privacy() {
