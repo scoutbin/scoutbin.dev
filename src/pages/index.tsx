@@ -9,7 +9,7 @@ import { morph } from "../components/morph.ts";
 import { Stars } from "../components/stars.tsx";
 import { ToolSample, ToolStatus } from "../components/tool-meta.tsx";
 import type { Meta } from "../document.tsx";
-import { org, summary } from "../data/site.ts";
+import { headline, org, summary } from "../data/site.ts";
 import { toolList } from "../data/structured-data.ts";
 import { libraries, tools } from "../data/tools.ts";
 
@@ -45,7 +45,7 @@ export default function Index() {
     <>
       <section className={`${container} pt-16 lg:pt-24`} aria-labelledby="hero">
         <h1 id="hero" className="max-w-[18ch] font-display text-display">
-          Code, logs and system behaviour, as plain facts.
+          {headline}
         </h1>
         <p className="mt-6 max-w-measure text-text-muted">{summary}</p>
         <Actions>

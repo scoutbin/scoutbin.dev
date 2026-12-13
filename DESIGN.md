@@ -322,6 +322,8 @@ Only the components listed here exist. Build a new one only from existing tokens
 
 **Footer.** `border` top hairline, `small` `text-muted`. Contains the mark at 20px or larger with `© <year> scoutbin` beside it (the build year), links to GitHub, privacy, terms and the licence. No tagline.
 
+**Open Graph image.** 1200x630 PNG in `public/og`, one for the home page and one per tool page; other pages use the home image. Light scheme only: `bg` fill, the full logo at the top, then the title in Gloock (the headline on the home image, the tool name on tool images, with its one-line fit in `text-muted` Plex Sans), and the page address in Plex Mono under a 2px `border` rule. No other decoration. The images are rendered by `pnpm og` and committed; rerun it when a tool name, its fit or the headline changes.
+
 **Favicon.** The mark alone. At 16px the gap blurs, so the favicon SVG widens the gap to at least 1.5px.
 
 ### Accessibility baseline

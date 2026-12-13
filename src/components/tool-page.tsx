@@ -13,6 +13,7 @@ export const toolMeta = (tool: Tool): Meta => ({
   path: `/${tool.name}`,
   markdown: `/${tool.name}.md`,
   graph: [softwareApplication(tool)],
+  image: { path: `/og/${tool.name}.png`, alt: `${tool.name}: ${tool.fits}` },
 });
 
 export function ToolPage({ tool }: { tool: Tool }) {

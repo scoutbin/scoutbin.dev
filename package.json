@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build && node scripts/prerender.ts",
     "preview": "wrangler dev",
-    "check": "tsc"
+    "check": "tsc",
+    "og": "node scripts/og.ts"
   },
   "devDependencies": {
     "@tailwindcss/vite": "4.3.5",

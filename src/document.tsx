@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Footer } from "./components/footer.tsx";
 import { Header } from "./components/header.tsx";
-import { SITE } from "./data/site.ts";
+import { SITE, headline } from "./data/site.ts";
 import { siteGraph } from "./data/structured-data.ts";
 import themeInit from "./client/theme-init.js?raw";
 
@@ -12,6 +12,7 @@ export type Meta = {
   noindex?: boolean;
   markdown?: string;
   graph?: object[];
+  image?: { path: string; alt: string };
 };
 export type Assets = { js: string[]; css: string[]; fonts: string[] };
 
@@ -21,6 +22,8 @@ const jsonLd = (graph: object[] = []) =>
     "@graph": [...siteGraph, ...graph],
   }).replaceAll("<", "\\u003c");
 
+const homeImage = { path: "/og/home.png", alt: `scoutbin: ${headline}` };
+
 const themeColors = { light: "#F5F4F0", dark: "#111214" };
 
 type DocumentProps = { meta: Meta; assets: Assets; children: ReactNode };
@@ -29,6 +32,7 @@ export const themeScript = themeInit.trim();
 
 export function Document({ meta, assets, children }: DocumentProps) {
   const url = SITE + meta.path;
+  const image = meta.image ?? homeImage;
   return (
     <html
       lang="en-GB"
@@ -64,7 +68,12 @@ export function Document({ meta, assets, children }: DocumentProps) {
         <meta property="og:title" content={meta.title} />
         <meta property="og:description" content={meta.description} />
         <meta property="og:url" content={url} />
-        <meta name="twitter:card" content="summary" />
+        <meta property="og:image" content={SITE + image.path} />
+        <meta property="og:image:type" content="image/png" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={image.alt} />
+        <meta name="twitter:card" content="summary_large_image" />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         {assets.fonts.map((href) => (
           <link
