@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
+import { appendFile, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { createServer } from "vite";
 import { SITE, org, summary } from "../src/data/site.ts";
@@ -83,16 +83,23 @@ try {
     "/src/data/github.ts",
   )) as { fetchReadme: (name: string) => Promise<string> };
   const header = `# scoutbin\n\n> ${summary}\n\n`;
+  const markdownUrl = (tool: Tool) => `${SITE}/${tool.name}.md`;
   const toolLinks = tools
-    .map((tool) => `- [${tool.name}](${tool.repo}): ${tool.fits}`)
+    .map((tool) => `- [${tool.name}](${markdownUrl(tool)}): ${tool.fits}`)
     .join("\n");
   await writeFile(
     join(dist, "llms.txt"),
     `${header}Install commands for every tool are in the Install section of ${SITE}/#install.\n\n## Tools\n\n${toolLinks}\n\n## Optional\n\n- [Privacy](${SITE}/privacy)\n- [Terms](${SITE}/terms)\n- [scoutbin on GitHub](${org})\n- [Sitemap](${SITE}/sitemap.xml)\n`,
   );
-  const sections = await Promise.all(
+  const pages = await Promise.all(
     tools.map(async (tool) => {
-      const readme = (await fetchReadme(tool.name)).trim();
+      const readme = (await fetchReadme(tool.name))
+        .trim()
+        .replace(new RegExp(`^# ${tool.name}\\n+`), "")
+        .replace(
+          /\]\((?![a-z][a-z0-9+.-]*:|#|\/)([^)\s]+)\)/gi,
+          `](${tool.repo}/blob/main/$1)`,
+        );
       const install = [
         tool.channels.homebrew,
         tool.channels.script?.sh,
@@ -102,13 +109,22 @@ try {
       ]
         .filter(Boolean)
         .join("\n");
-      return `## ${tool.name}\n\n${tool.fits}\n\nInstall:\n\n\`\`\`sh\n${install}\n\`\`\`\n\n${readme}\n`;
+      const body = `${tool.fits}\n\nInstall:\n\n\`\`\`sh\n${install}\n\`\`\`\n\nRepository: ${tool.repo}\n\n${readme}\n`;
+      await writeFile(
+        join(dist, `${tool.name}.md`),
+        `# ${tool.name}\n\n> ${tool.description}\n\n${body}`,
+      );
+      return `## ${tool.name}\n\nMarkdown: ${markdownUrl(tool)}\n\n${body}`;
     }),
   );
-  await writeFile(
-    join(dist, "llms-full.txt"),
-    `${header}${sections.join("\n")}`,
-  );
+  await writeFile(join(dist, "llms-full.txt"), `${header}${pages.join("\n")}`);
+  const canonicals = tools
+    .map(
+      (tool) =>
+        `\n/${tool.name}.md\n  Link: <${SITE}/${tool.name}>; rel="canonical"\n`,
+    )
+    .join("");
+  await appendFile(headersFile, canonicals);
   await rm(join(dist, ".vite"), { recursive: true });
 } finally {
   await server.close();
